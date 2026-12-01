@@ -1,0 +1,400 @@
+{
+  "status": "completed",
+  "completed": true,
+  "mode": "training",
+  "dataset_kind": "cbcl",
+  "strategy": "dynamic_opt",
+  "epochs_completed": 120,
+  "epochs_planned": 120,
+  "aggregations_completed": 60,
+  "reference_recovery": "rebuild",
+  "budget": {
+    "epochs": 120,
+    "aggregations": 60,
+    "conditional_epochs": 100,
+    "mode": "empirical",
+    "effective_bound_verified": false
+  },
+  "start_s": 0.0,
+  "finish_s": 47668.3097584531,
+  "training_duration_s": 47668.3097584531,
+  "variable_energy_j": 618125.2169855072,
+  "system_energy_j": 618125.2169855072,
+  "uav_energy_j": [
+    22391.60939543011,
+    43942.36778337213,
+    55906.1253206311,
+    61376.056265566585
+  ],
+  "server_energy_j": 434509.0582205071,
+  "remaining_j": [
+    97608.39060456991,
+    51057.63221662784,
+    54093.87467936887,
+    23623.943734433382
+  ],
+  "processed_samples": 1077352,
+  "distinct_training_samples": 16004,
+  "best_validation_epoch": 116,
+  "best_validation": {
+    "loss": 0.3134874022194854,
+    "accuracy": 0.8907593123209169,
+    "macro_f1": 0.8744082634316789,
+    "confusion": [
+      [
+        17,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        433,
+        0,
+        2,
+        1,
+        8,
+        4,
+        17,
+        47
+      ],
+      [
+        0,
+        2,
+        569,
+        3,
+        4,
+        4,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        2,
+        1,
+        172,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0,
+        300,
+        38,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2,
+        1,
+        38,
+        310,
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        7,
+        0,
+        0,
+        1,
+        1,
+        222,
+        0,
+        10
+      ],
+      [
+        0,
+        18,
+        4,
+        0,
+        1,
+        0,
+        0,
+        46,
+        2
+      ],
+      [
+        0,
+        54,
+        0,
+        0,
+        0,
+        0,
+        9,
+        2,
+        418
+      ]
+    ],
+    "samples": 2792
+  },
+  "last_aggregation_epoch": 120,
+  "initialization": {
+    "kind": "local_checkpoint",
+    "path": "D:\\Wangshiyu\\Work1SFL\\code\\code_v2\\resnet18-f37072fd.pth",
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "head_reinitialized": true,
+    "legacy_bn_counters_initialized": [
+      "bn1.num_batches_tracked",
+      "layer1.0.bn1.num_batches_tracked",
+      "layer1.0.bn2.num_batches_tracked",
+      "layer1.1.bn1.num_batches_tracked",
+      "layer1.1.bn2.num_batches_tracked",
+      "layer2.0.bn1.num_batches_tracked",
+      "layer2.0.bn2.num_batches_tracked",
+      "layer2.0.downsample.1.num_batches_tracked",
+      "layer2.1.bn1.num_batches_tracked",
+      "layer2.1.bn2.num_batches_tracked",
+      "layer3.0.bn1.num_batches_tracked",
+      "layer3.0.bn2.num_batches_tracked",
+      "layer3.0.downsample.1.num_batches_tracked",
+      "layer3.1.bn1.num_batches_tracked",
+      "layer3.1.bn2.num_batches_tracked",
+      "layer4.0.bn1.num_batches_tracked",
+      "layer4.0.bn2.num_batches_tracked",
+      "layer4.0.downsample.1.num_batches_tracked",
+      "layer4.1.bn1.num_batches_tracked",
+      "layer4.1.bn2.num_batches_tracked"
+    ]
+  },
+  "data_fingerprint": "2a779d59a0cd5d73530db63fc287c24633a38a9e089b0927ddd7a50401c2b7cb",
+  "hardware_profile_measured": false,
+  "failure": null,
+  "wall_s": 16721.105144199915,
+  "code_sha256": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d",
+  "code_version": {
+    "git_commit": "5f8d45e8f3ef0ea6eb4f15d1719f185818e072b4",
+    "git_dirty": false,
+    "source_sha256": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d"
+  },
+  "comparison_note": "未完成任务不得将低能耗解释为节能；实时时间策略可能使用不同数据快照。",
+  "last_aggregated_test": {
+    "loss": 0.31381752302998545,
+    "accuracy": 0.8964272825694695,
+    "macro_f1": 0.868245521633248,
+    "confusion": [
+      [
+        13,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        417,
+        1,
+        0,
+        1,
+        6,
+        2,
+        13,
+        52
+      ],
+      [
+        0,
+        1,
+        554,
+        3,
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        131,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        302,
+        42,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        5,
+        2,
+        32,
+        310,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        4,
+        0,
+        0,
+        2,
+        0,
+        242,
+        0,
+        9
+      ],
+      [
+        0,
+        19,
+        0,
+        0,
+        0,
+        1,
+        0,
+        53,
+        6
+      ],
+      [
+        0,
+        51,
+        0,
+        0,
+        1,
+        2,
+        6,
+        1,
+        462
+      ]
+    ],
+    "samples": 2771
+  },
+  "best_validation_model_test": {
+    "loss": 0.3145074535582049,
+    "accuracy": 0.8953446409238542,
+    "macro_f1": 0.8672211551968318,
+    "confusion": [
+      [
+        13,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        417,
+        1,
+        0,
+        1,
+        6,
+        3,
+        13,
+        51
+      ],
+      [
+        0,
+        1,
+        554,
+        3,
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        131,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        300,
+        44,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        5,
+        2,
+        33,
+        309,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        4,
+        0,
+        0,
+        1,
+        0,
+        245,
+        0,
+        7
+      ],
+      [
+        0,
+        19,
+        0,
+        0,
+        0,
+        1,
+        0,
+        53,
+        6
+      ],
+      [
+        0,
+        52,
+        0,
+        0,
+        1,
+        2,
+        8,
+        1,
+        459
+      ]
+    ],
+    "samples": 2771
+  }
+}

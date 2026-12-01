@@ -1,0 +1,18 @@
+{
+  "mode": "train",
+  "status": "completed",
+  "started_at": "2026-12-01T10:16:35.006502+08:00",
+  "finished_at": "2026-12-01T14:55:16.155458+08:00",
+  "output_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v2\\output\\output_20261201_101635_005728_5f8d45e8f3ef_train_seed43",
+  "code_version": {
+    "git_commit": "5f8d45e8f3ef0ea6eb4f15d1719f185818e072b4",
+    "git_dirty": false,
+    "source_sha256": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d"
+  },
+  "training_device": "cuda:0",
+  "training_device_requested": "cuda:0",
+  "epochs_completed": 120,
+  "epochs_planned": 120,
+  "failure": null,
+  "wall_s": 16721.148379000137
+}
