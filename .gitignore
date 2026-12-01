@@ -1,0 +1,2 @@
+# Keep locally generated training checkpoints out of Git.
+*.pt

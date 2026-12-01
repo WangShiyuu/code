@@ -140,6 +140,8 @@ $sflPython = (Resolve-Path '..\..\.venv-gpu\Scripts\python.exe').Path
 
 覆盖优先级为：`default_config()` → `--config` JSON → 显式命令行参数。比如 JSON 中 `checkpoint` 为 `null`，而命令行提供了 `--checkpoint`，则以命令行路径为准。`smoke` 还会覆盖自己的诊断规模、步长、随机初始化及模型保存选项；`check` 使用固定的小规模验证配置。
 
+当前默认种子为 43。`--seed 42` 可复用旧实验的随机种子，`--data-root` 可指定本机数据目录。做基线对照时，各策略使用同一种子。
+
 正式 `train` 默认要求提供预训练模型，不会静默下载、随机初始化或冒称已有预训练权重。支持标准 ResNet18 的 `state_dict`、`{"state_dict": ...}` 或本程序保存的 `{"params": ..., "buffers": ...}`；ImageNet 分类头维数不符时，保留预训练骨干并用统一种子重建九分类头，记录 `head_reinitialized`。v1 自定义 `residual_blocks.block*` 格式未做自动转换。只有显式 `--allow-random-init` 才允许随机初始化实验。
 
 本目录现已准备 `resnet18-f37072fd.pth`，来自 [PyTorch 官方 ResNet18 IMAGENET1K_V1](https://download.pytorch.org/models/resnet18-f37072fd.pth)，文件大小 46,830,571 字节（约 44.66 MiB）。SHA-256 为 `f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec`，已匹配官方文件名中的哈希前缀。它在 ImageNet 上预训练，CBCL 九分类头仍需本研究训练。该官方文件采用旧 BN 格式，加载器按 PyTorch 兼容规则为缺失的 `num_batches_tracked` 补零，保留所有预训练权重和 BN 统计量，并记录到初始化来源中。

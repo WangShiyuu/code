@@ -46,7 +46,7 @@ class EpochDecision:
 
 
 def load_cli_config(args: argparse.Namespace, baseline: str) -> dict:
-    config = uav_sfl.load_config(REFERENCE_CONFIG)
+    config = uav_sfl.load_config(REFERENCE_CONFIG, {"seed": uav_sfl.DEFAULT_SEED})
     if args.config:
         path = args.config.expanduser().resolve()
         overrides = uav_sfl.migrate_config_updates(json.loads(path.read_text(encoding="utf-8-sig")))

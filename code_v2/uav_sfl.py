@@ -89,6 +89,7 @@ from typing import Any
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
+DEFAULT_SEED = 43
 MAX_EPOCH_DEADLINE_S = 400.0
 CLASSES = ["bicycle", "building", "car", "pedestrian", "road", "sidewalk", "sky", "store", "tree"]
 MEAN = (0.485, 0.456, 0.406)
@@ -111,7 +112,7 @@ def default_config(num_uavs: int = 4) -> dict:
     config = {
         # seed 同时确定数据划分与模型初始化；批次顺序再派生 epoch/UAV 子种子。
         # 相同种子保证输入可复现；不同资源策略仍可能因时间不同使用不同 D_k。
-        "seed": 42,
+        "seed": DEFAULT_SEED,
         "num_uavs": 4,
         # root 放原始 Images.zip/Annotations.zip；区域图像在读取 batch 时裁剪。
         # val/test_fraction 按原始街景划分，避免同场景区域跨集合泄漏。
@@ -2403,13 +2404,19 @@ def main() -> int:
     parser.add_argument("command", choices=["config", "prepare", "profile", "simulate", "train", "check", "smoke"])
     parser.add_argument("--config", help="JSON 局部参数覆盖文件")
     parser.add_argument("--output", help="本次运行的新目录；不得覆盖已有 config.json")
+    parser.add_argument("--data-root", type=Path, help="存放 Images.zip 与 Annotations.zip 的目录")
     parser.add_argument("--checkpoint", help="ResNet18 本地预训练参数路径")
+    parser.add_argument("--seed", type=int, help="覆盖数据划分、模型初始化和批次顺序的种子")
     parser.add_argument("--allow-random-init", action="store_true", help="显式允许随机初始化，仅用于诊断/指定的消融")
     parser.add_argument("--device", metavar="DEVICE", help="模型设备：auto、cpu、cuda 或 cuda:N；覆盖 training.device")
     args = parser.parse_args()
     if args.device is not None and args.command in ("check", "prepare"):
         parser.error(f"{args.command} 不接受 --device，请用 smoke 验证训练设备。")
     updates = {}
+    if args.data_root is not None:
+        updates["data"] = {"root": str(args.data_root.expanduser().resolve())}
+    if args.seed is not None:
+        updates["seed"] = args.seed
     if args.checkpoint or args.allow_random_init or args.device is not None:
         updates["training"] = {}
         if args.checkpoint:

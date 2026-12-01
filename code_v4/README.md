@@ -1,6 +1,6 @@
 # UAV-SFL 对照实验
 
-四组基线共用 v2 的 CBCL StreetScenes 数据划分、样本释放、巡逻信道、ResNet18 训练和资源审计。默认加载 [`results1122_config.json`](results1122_config.json)，沿用 `results1122` 的四机硬件和训练配置。默认种子为 42，每机从 500 个样本开始，训练 120 轮，每两轮聚合一次，单轮时限 400 秒。四机的训练电量预算分别为 120、95、110、85 kJ。
+四组基线共用 v2 的 CBCL StreetScenes 数据划分、样本释放、巡逻信道、ResNet18 训练和资源审计。四机硬件和训练配置沿用 [`results1122_config.json`](results1122_config.json)。Dynamic 和各基线的默认种子均为 43，复现旧实验用 `--seed 42`。每机从 500 个样本开始，训练 120 轮，每两轮聚合一次，单轮时限 400 秒。四机的训练电量预算分别为 120、95、110、85 kJ。
 
 | 入口 | 切分点 | 资源 |
 | --- | --- | --- |
@@ -27,14 +27,15 @@ $sflPython = (Resolve-Path '..\.venv-gpu\Scripts\python.exe').Path
 & $sflPython -c "import torch; assert torch.cuda.is_available(), 'CUDA unavailable'; print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0))"
 ```
 
-验证通过后运行四组正式训练。下面两个固定切点入口显式使用同一个 P0。本机以配套配置做成本仿真时，固定 P0 加逐轮资源优化完成了 120 轮，默认固定 P4 在第 64 轮未找到可行初值。省略 `train` 时也执行训练。
+验证通过后用同一种子运行 Dynamic 和四组基线。下面两个固定切点入口显式使用同一个 P0。种子也决定场景划分，同一种子下比较各策略的测试指标。
 
 ```powershell
-$sflInputs = @('--data-root', $sflData, '--checkpoint', $sflCheckpoint)
+$sflInputs = @('--data-root', $sflData, '--checkpoint', $sflCheckpoint, '--seed', '43')
+& $sflPython -X utf8 -B .\code_v2\uav_sfl.py train --device cuda:0 @sflInputs
 & $sflPython -X utf8 -B .\code_v4\fixed_split.py train --device cuda:0 --split 0 @sflInputs
 & $sflPython -X utf8 -B .\code_v4\fixed_resources.py train --device cuda:0 @sflInputs
-& $sflPython -X utf8 -B .\code_v4\random_split_resources.py train --device cuda:0 @sflInputs
 & $sflPython -X utf8 -B .\code_v4\fixed_split_resources.py train --device cuda:0 --split 0 @sflInputs
+& $sflPython -X utf8 -B .\code_v4\random_split_resources.py train --device cuda:0 @sflInputs
 ```
 
 可先扫描五个固定切点的可行性与模型成本。`simulate` 默认使用 CPU，执行切分、资源决策和约束审计，跳过模型训练与评价。
@@ -49,7 +50,7 @@ foreach ($sflCut in 0, 2, 4, 6, 8) {
 
 ## 结果与对照口径
 
-默认输出到 `code_v4/output/`，目录名格式为 `output_<北京时间到微秒>_<Git提交或源码标识>_<train|simulate>_<基线>[_pN]_seed<种子>`。每次运行独立存档，可将完整运行目录提交到 Git。
+Dynamic 默认输出到 `code_v2/output/`，基线默认输出到 `code_v4/output/`。结果目录名含北京时间、Git 提交或源码标识、运行模式、策略和种子。每次运行独立存档。Git 可提交指标、日志和配置，新增训练 `.pt` 权重由仓库的 `.gitignore` 排除，保存在运行机器上。
 
 - `config.json`、`data_manifest.json`、`initialization.json`、`split_profiles.json` 记录生效配置、数据划分与释放表、初始化及计算通信画像。
 - `history.csv`、`decisions.jsonl` 记录逐轮样本量、切点、实际资源、模型时延、能耗分项和原约束审计。`summary.json` 汇总完成状态、累计样本处理次数、能耗、电量和失败原因。
