@@ -1,0 +1,407 @@
+{
+  "status": "completed",
+  "completed": true,
+  "mode": "training",
+  "dataset_kind": "cbcl",
+  "strategy": "fixed_split",
+  "epochs_completed": 120,
+  "epochs_planned": 120,
+  "aggregations_completed": 60,
+  "reference_recovery": "rebuild",
+  "budget": {
+    "epochs": 120,
+    "aggregations": 60,
+    "conditional_epochs": 100,
+    "mode": "empirical",
+    "effective_bound_verified": false
+  },
+  "start_s": 0.0,
+  "finish_s": 47999.99312358475,
+  "training_duration_s": 47999.99312358475,
+  "variable_energy_j": 919053.3621200771,
+  "system_energy_j": 919053.3621200771,
+  "uav_energy_j": [
+    306.6306726029927,
+    142.35467229952488,
+    59.45157643470718,
+    41.88823323789857
+  ],
+  "server_energy_j": 918503.036965502,
+  "remaining_j": [
+    119693.36932739707,
+    94857.64532770049,
+    109940.54842356531,
+    84958.11176676214
+  ],
+  "processed_samples": 1085908,
+  "distinct_training_samples": 16100,
+  "best_validation_epoch": 118,
+  "best_validation": {
+    "loss": 0.31121769880497013,
+    "accuracy": 0.8914756446991404,
+    "macro_f1": 0.87192954500289,
+    "confusion": [
+      [
+        17,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        436,
+        0,
+        2,
+        1,
+        8,
+        4,
+        16,
+        45
+      ],
+      [
+        0,
+        2,
+        570,
+        3,
+        4,
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1,
+        173,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0,
+        301,
+        37,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        3,
+        1,
+        39,
+        308,
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        8,
+        0,
+        0,
+        1,
+        1,
+        221,
+        0,
+        10
+      ],
+      [
+        0,
+        19,
+        4,
+        0,
+        1,
+        0,
+        0,
+        45,
+        2
+      ],
+      [
+        0,
+        54,
+        0,
+        0,
+        0,
+        0,
+        9,
+        2,
+        418
+      ]
+    ],
+    "samples": 2792
+  },
+  "last_aggregation_epoch": 120,
+  "initialization": {
+    "kind": "local_checkpoint",
+    "path": "D:\\Wangshiyu\\Work1SFL\\code\\code_v2\\resnet18-f37072fd.pth",
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "head_reinitialized": true,
+    "legacy_bn_counters_initialized": [
+      "bn1.num_batches_tracked",
+      "layer1.0.bn1.num_batches_tracked",
+      "layer1.0.bn2.num_batches_tracked",
+      "layer1.1.bn1.num_batches_tracked",
+      "layer1.1.bn2.num_batches_tracked",
+      "layer2.0.bn1.num_batches_tracked",
+      "layer2.0.bn2.num_batches_tracked",
+      "layer2.0.downsample.1.num_batches_tracked",
+      "layer2.1.bn1.num_batches_tracked",
+      "layer2.1.bn2.num_batches_tracked",
+      "layer3.0.bn1.num_batches_tracked",
+      "layer3.0.bn2.num_batches_tracked",
+      "layer3.0.downsample.1.num_batches_tracked",
+      "layer3.1.bn1.num_batches_tracked",
+      "layer3.1.bn2.num_batches_tracked",
+      "layer4.0.bn1.num_batches_tracked",
+      "layer4.0.bn2.num_batches_tracked",
+      "layer4.0.downsample.1.num_batches_tracked",
+      "layer4.1.bn1.num_batches_tracked",
+      "layer4.1.bn2.num_batches_tracked"
+    ]
+  },
+  "data_fingerprint": "2a779d59a0cd5d73530db63fc287c24633a38a9e089b0927ddd7a50401c2b7cb",
+  "hardware_profile_measured": false,
+  "failure": null,
+  "wall_s": 15167.999514899915,
+  "code_sha256": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d",
+  "code_version": {
+    "git_commit": "eee964695d4a6d7a63ed7fcfe1da059b2658af6e",
+    "git_dirty": false,
+    "source_sha256": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d",
+    "source_files_sha256": {
+      "code_v4/fixed_split.py": "5f5a6b094863431e5035a388c3c05d0aca373dc3e506169993365f6d558bc5a8",
+      "code_v4/experiment.py": "739c220ce417a75dc197074ec5108647a0db365630d0708fc0dc43f1a6383141",
+      "code_v4/results1122_config.json": "a07cc46ff3197339ac73fa6613cc84bc6d3656e1e22a381dad18b4e29d990221",
+      "code_v2/uav_sfl.py": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d"
+    },
+    "source_bundle_sha256": "e7d46f2f9eb08fa673698dcc1c38efe5bb93dba28745350cadeb607e60d2f87d"
+  },
+  "comparison_note": "未完成任务不得将低能耗解释为节能；实时时间策略可能使用不同数据快照。",
+  "last_aggregated_test": {
+    "loss": 0.31350500818754695,
+    "accuracy": 0.8949837603753158,
+    "macro_f1": 0.8648530650925728,
+    "confusion": [
+      [
+        13,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        418,
+        1,
+        0,
+        1,
+        5,
+        2,
+        13,
+        51
+      ],
+      [
+        0,
+        1,
+        554,
+        3,
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        131,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        302,
+        41,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        5,
+        2,
+        36,
+        306,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        4,
+        0,
+        0,
+        2,
+        0,
+        244,
+        0,
+        7
+      ],
+      [
+        0,
+        19,
+        0,
+        0,
+        0,
+        1,
+        0,
+        53,
+        6
+      ],
+      [
+        0,
+        52,
+        1,
+        0,
+        1,
+        2,
+        7,
+        1,
+        459
+      ]
+    ],
+    "samples": 2771
+  },
+  "best_validation_model_test": {
+    "loss": 0.31341461796960174,
+    "accuracy": 0.8946228798267774,
+    "macro_f1": 0.8644685057269363,
+    "confusion": [
+      [
+        13,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        418,
+        1,
+        0,
+        1,
+        5,
+        2,
+        13,
+        51
+      ],
+      [
+        0,
+        1,
+        554,
+        3,
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        131,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        299,
+        43,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        5,
+        2,
+        34,
+        308,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        4,
+        0,
+        0,
+        2,
+        0,
+        244,
+        0,
+        7
+      ],
+      [
+        0,
+        19,
+        0,
+        0,
+        0,
+        1,
+        0,
+        53,
+        6
+      ],
+      [
+        0,
+        51,
+        1,
+        0,
+        1,
+        2,
+        8,
+        1,
+        459
+      ]
+    ],
+    "samples": 2771
+  }
+}
