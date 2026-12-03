@@ -1,0 +1,566 @@
+{
+  "status": "incomplete",
+  "completed": false,
+  "mode": "training",
+  "dataset_kind": "cbcl",
+  "strategy": "fixed_split",
+  "epochs_completed": 41,
+  "epochs_planned": 120,
+  "aggregations_completed": 20,
+  "reference_recovery": "rebuild",
+  "budget": {
+    "epochs": 120,
+    "aggregations": 60,
+    "conditional_epochs": 100,
+    "mode": "empirical",
+    "effective_bound_verified": false
+  },
+  "start_s": 0.0,
+  "finish_s": 16400.000129662847,
+  "training_duration_s": 16400.000129662847,
+  "variable_energy_j": 77444.41153396168,
+  "system_energy_j": 77444.41153396168,
+  "uav_energy_j": [
+    25115.544237969967,
+    10717.330043021195,
+    3240.7239289019767,
+    1397.5627915296973
+  ],
+  "server_energy_j": 36973.250532538834,
+  "remaining_j": [
+    94884.45576203002,
+    84282.66995697882,
+    106759.27607109804,
+    83602.43720847028
+  ],
+  "processed_samples": 179100,
+  "distinct_training_samples": 6740,
+  "best_validation_epoch": 38,
+  "best_validation": {
+    "loss": 0.39060498300117885,
+    "accuracy": 0.8603151862464183,
+    "macro_f1": 0.8221449998838445,
+    "confusion": [
+      [
+        12,
+        0,
+        2,
+        2,
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        414,
+        1,
+        2,
+        2,
+        9,
+        6,
+        13,
+        65
+      ],
+      [
+        0,
+        6,
+        564,
+        6,
+        3,
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        6,
+        165,
+        0,
+        5,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        9,
+        0,
+        283,
+        53,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        9,
+        1,
+        41,
+        296,
+        3,
+        1,
+        2
+      ],
+      [
+        0,
+        9,
+        0,
+        0,
+        1,
+        1,
+        216,
+        0,
+        14
+      ],
+      [
+        0,
+        23,
+        4,
+        1,
+        2,
+        0,
+        0,
+        38,
+        3
+      ],
+      [
+        0,
+        56,
+        1,
+        0,
+        0,
+        0,
+        10,
+        2,
+        414
+      ]
+    ],
+    "samples": 2792
+  },
+  "last_aggregation_epoch": 40,
+  "initialization": {
+    "kind": "local_checkpoint",
+    "path": "D:\\Wangshiyu\\Work1SFL\\code\\code_v2\\resnet18-f37072fd.pth",
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "head_reinitialized": true,
+    "legacy_bn_counters_initialized": [
+      "bn1.num_batches_tracked",
+      "layer1.0.bn1.num_batches_tracked",
+      "layer1.0.bn2.num_batches_tracked",
+      "layer1.1.bn1.num_batches_tracked",
+      "layer1.1.bn2.num_batches_tracked",
+      "layer2.0.bn1.num_batches_tracked",
+      "layer2.0.bn2.num_batches_tracked",
+      "layer2.0.downsample.1.num_batches_tracked",
+      "layer2.1.bn1.num_batches_tracked",
+      "layer2.1.bn2.num_batches_tracked",
+      "layer3.0.bn1.num_batches_tracked",
+      "layer3.0.bn2.num_batches_tracked",
+      "layer3.0.downsample.1.num_batches_tracked",
+      "layer3.1.bn1.num_batches_tracked",
+      "layer3.1.bn2.num_batches_tracked",
+      "layer4.0.bn1.num_batches_tracked",
+      "layer4.0.bn2.num_batches_tracked",
+      "layer4.0.downsample.1.num_batches_tracked",
+      "layer4.1.bn1.num_batches_tracked",
+      "layer4.1.bn2.num_batches_tracked"
+    ]
+  },
+  "data_fingerprint": "2a779d59a0cd5d73530db63fc287c24633a38a9e089b0927ddd7a50401c2b7cb",
+  "hardware_profile_measured": false,
+  "failure": {
+    "epoch": 42,
+    "reason": "feasible_initialization_not_found",
+    "attempts": [
+      {
+        "split": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "next_split": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "solve": {
+          "ok": false,
+          "status": "feasible_initialization_not_found",
+          "resources": null,
+          "metrics": null,
+          "trace": [],
+          "initialization": [
+            {
+              "method": "previous",
+              "audit": {
+                "ok": false,
+                "normalized_violation": 0.03224047962874508,
+                "residuals": {
+                  "deadline_s": 12.896191851498031,
+                  "battery_j": [
+                    -93141.21213808461,
+                    -83537.32416507043,
+                    -106531.64310312354,
+                    -83503.91857185645
+                  ],
+                  "frequency_hz": [
+                    -29125940.914676666,
+                    -797290875.6392236,
+                    -1581317964.2718,
+                    -1992787792.7145452
+                  ],
+                  "power_w": [
+                    -7.146852276651572e-09,
+                    -1.0968025104807211e-07,
+                    -0.2826363243856479,
+                    -0.4398066264016443
+                  ],
+                  "up_hz": -0.012639965862035751,
+                  "down_hz": -0.008989624679088593
+                }
+              }
+            },
+            {
+              "method": "reference",
+              "audit": {
+                "ok": false,
+                "normalized_violation": 0.020681255278360452,
+                "residuals": {
+                  "deadline_s": 8.272502111344181,
+                  "battery_j": [
+                    -93104.86602699314,
+                    -82888.35436404409,
+                    -105777.37951494748,
+                    -82837.2647300007
+                  ],
+                  "frequency_hz": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "power_w": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "up_hz": 0.0,
+                  "down_hz": 0.0
+                }
+              }
+            },
+            {
+              "method": "maximum_equal_bandwidth",
+              "audit": {
+                "ok": false,
+                "normalized_violation": 0.020681255278360452,
+                "residuals": {
+                  "deadline_s": 8.272502111344181,
+                  "battery_j": [
+                    -93104.86602699314,
+                    -82888.35436404409,
+                    -105777.37951494748,
+                    -82837.2647300007
+                  ],
+                  "frequency_hz": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "power_w": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "up_hz": 0.0,
+                  "down_hz": 0.0
+                }
+              }
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 1.0,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.032437700079753995,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 0.015942324544703724,
+                "residuals": {
+                  "deadline_s": 6.376929817881489,
+                  "battery_j": [
+                    -93105.81619120651,
+                    -83501.46276987315,
+                    -106524.04455152259,
+                    -83477.25708862723
+                  ],
+                  "frequency_hz": [
+                    -0.0035800933837890625,
+                    -747853461.8813944,
+                    -1563119626.2067115,
+                    -1864595677.8195095
+                  ],
+                  "power_w": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "up_hz": -0.007041528820991516,
+                  "down_hz": -0.007952190935611725
+                }
+              },
+              "epigraph_s": [
+                402.1444155148802,
+                2.2831662135931774,
+                1.9376867213978755
+              ],
+              "phase_slack": 0.015938171123840685
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 0.3,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.03113749995827675,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 0.017876134762207556,
+                "residuals": {
+                  "deadline_s": 7.1504539048830225,
+                  "battery_j": [
+                    -93106.63648764102,
+                    -83500.97770143747,
+                    -106525.88900872515,
+                    -83478.91343247682
+                  ],
+                  "frequency_hz": [
+                    -0.007435798645019531,
+                    -743624523.1066437,
+                    -1560397417.624568,
+                    -1858503729.2712142
+                  ],
+                  "power_w": [
+                    -0.315,
+                    -0.33599999999999997,
+                    -0.364,
+                    -0.385
+                  ],
+                  "up_hz": -0.0075348615646362305,
+                  "down_hz": -0.00978086143732071
+                }
+              },
+              "epigraph_s": [
+                402.496455052987,
+                2.705300472240751,
+                1.9377058612376727
+              ],
+              "phase_slack": 0.01787365346721672
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 0.1,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.03021249989978969,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 0.020367929885888144,
+                "residuals": {
+                  "deadline_s": 8.147171954355258,
+                  "battery_j": [
+                    -93106.90590394395,
+                    -83498.4428635084,
+                    -106525.99794871177,
+                    -83487.94331624803
+                  ],
+                  "frequency_hz": [
+                    -8.20159912109375e-05,
+                    -738861248.3912001,
+                    -1557904994.304887,
+                    -1900306789.6582403
+                  ],
+                  "power_w": [
+                    -0.405,
+                    -0.432,
+                    -0.468,
+                    -0.49500000000000005
+                  ],
+                  "up_hz": -0.0016699768602848053,
+                  "down_hz": -0.0025782734155654907
+                }
+              },
+              "epigraph_s": [
+                402.94342107368186,
+                3.2558366679039814,
+                1.9376959358287944
+              ],
+              "phase_slack": 0.02036738419247961
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 0.03,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.03167960001155734,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 0.024523127449067202,
+                "residuals": {
+                  "deadline_s": 9.809250979626881,
+                  "battery_j": [
+                    -93107.01595341718,
+                    -83490.69817057019,
+                    -106521.62655695603,
+                    -83471.72603666005
+                  ],
+                  "frequency_hz": [
+                    -0.006931781768798828,
+                    -727434139.657732,
+                    -1542887762.3465326,
+                    -1815956970.928316
+                  ],
+                  "power_w": [
+                    -0.4365,
+                    -0.46559999999999996,
+                    -0.5044000000000001,
+                    -0.5335000000000001
+                  ],
+                  "up_hz": -0.008488010615110397,
+                  "down_hz": -0.015791360288858414
+                }
+              },
+              "epigraph_s": [
+                403.6682879536517,
+                4.192088959067879,
+                1.9376935687788799
+              ],
+              "phase_slack": 0.02452017620184767
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 0.01,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.032281999941915274,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 0.030886937594274712,
+                "residuals": {
+                  "deadline_s": 12.354775037709885,
+                  "battery_j": [
+                    -93107.05374117196,
+                    -83480.81471962361,
+                    -106521.08496728507,
+                    -83479.73734390154
+                  ],
+                  "frequency_hz": [
+                    -0.0013942718505859375,
+                    -713376530.8589911,
+                    -1540782167.2703955,
+                    -1855260026.6098359
+                  ],
+                  "power_w": [
+                    -0.4455,
+                    -0.47519999999999996,
+                    -0.5148,
+                    -0.5445000000000001
+                  ],
+                  "up_hz": -0.0023803338408470154,
+                  "down_hz": -0.004772160202264786
+                }
+              },
+              "epigraph_s": [
+                404.7324064630876,
+                5.673741343352382,
+                1.9377000075617934
+              ],
+              "phase_slack": 0.030884619533653047
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 0.001,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.03049729997292161,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 0.07499187530188266,
+                "residuals": {
+                  "deadline_s": 29.996750120753063,
+                  "battery_j": [
+                    -93107.07599825454,
+                    -83364.15887062885,
+                    -106479.73041506237,
+                    -83470.11134524472
+                  ],
+                  "frequency_hz": [
+                    -0.15508604049682617,
+                    -555364885.8181438,
+                    -1415538243.0459433,
+                    -1807022799.310156
+                  ],
+                  "power_w": [
+                    -0.44955,
+                    -0.47952,
+                    -0.51948,
+                    -0.54945
+                  ],
+                  "up_hz": -0.04093361645936966,
+                  "down_hz": -0.13230153918266296
+                }
+              },
+              "epigraph_s": [
+                410.7354752255512,
+                17.313330871163398,
+                1.937676910657741
+              ],
+              "phase_slack": 0.07499120757028108
+            }
+          ],
+          "wall_s": 0.27656789985485375
+        }
+      }
+    ],
+    "selection": null,
+    "decision_wall_s": 0.2768019998911768
+  },
+  "wall_s": 4063.0830463999882,
+  "code_sha256": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d",
+  "code_version": {
+    "git_commit": "c4cbabf489a9eec1fb653c797c96c3686db6ebe4",
+    "git_dirty": false,
+    "source_sha256": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d",
+    "source_files_sha256": {
+      "code_v4/fixed_split.py": "5f5a6b094863431e5035a388c3c05d0aca373dc3e506169993365f6d558bc5a8",
+      "code_v4/experiment.py": "739c220ce417a75dc197074ec5108647a0db365630d0708fc0dc43f1a6383141",
+      "code_v4/results1122_config.json": "a07cc46ff3197339ac73fa6613cc84bc6d3656e1e22a381dad18b4e29d990221",
+      "code_v2/uav_sfl.py": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d"
+    },
+    "source_bundle_sha256": "e7d46f2f9eb08fa673698dcc1c38efe5bb93dba28745350cadeb607e60d2f87d"
+  },
+  "comparison_note": "未完成任务不得将低能耗解释为节能；实时时间策略可能使用不同数据快照。"
+}
