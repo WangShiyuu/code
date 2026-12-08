@@ -1,0 +1,28 @@
+{
+  "mode": "train",
+  "status": "completed",
+  "started_at": "2026-12-08T14:16:58.648182+08:00",
+  "finished_at": "2026-12-08T16:33:22.444829+08:00",
+  "output_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v4\\output\\output_20261208_141658_647732_519fc4ebdbe7_train_fixed_split_resources_p0_seed43",
+  "code_version": {
+    "git_commit": "519fc4ebdbe75b01375e5f629647a565acef6778",
+    "git_dirty": false,
+    "source_sha256": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d",
+    "source_files_sha256": {
+      "code_v4/fixed_split_resources.py": "7ea6db9f4c3798069f6ad87e0137da091bb5a3fef91a37022b652baf272763fc",
+      "code_v4/experiment.py": "739c220ce417a75dc197074ec5108647a0db365630d0708fc0dc43f1a6383141",
+      "code_v4/results1122_config.json": "a07cc46ff3197339ac73fa6613cc84bc6d3656e1e22a381dad18b4e29d990221",
+      "code_v2/uav_sfl.py": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d"
+    },
+    "source_bundle_sha256": "7355ad7ba28a8969a540b50b702d5aab142bb3547e0e06cc3be255c8b8ca5dc6"
+  },
+  "training_device": "cuda:0",
+  "training_device_requested": "cuda:0",
+  "baseline": "fixed_split_resources",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "cuda_version": "12.6",
+  "epochs_completed": 120,
+  "epochs_planned": 120,
+  "failure": null,
+  "wall_s": 8183.275093200151
+}
