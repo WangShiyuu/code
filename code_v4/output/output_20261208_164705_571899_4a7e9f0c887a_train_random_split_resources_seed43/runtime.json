@@ -1,0 +1,24 @@
+{
+  "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:12:50) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "packages": {
+    "numpy": "2.4.4",
+    "Pillow": "12.2.0",
+    "torch": "2.11.0+cu126",
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1"
+  },
+  "code_version": {
+    "git_commit": "4a7e9f0c887a38071b63819b2cc047406990403d",
+    "git_dirty": false,
+    "source_sha256": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d",
+    "source_files_sha256": {
+      "code_v4/random_split_resources.py": "6152b410a82c0ecb6f9fa82a2fbca726711b0a9ecabf4f1be0bf26cdcbd3a9c9",
+      "code_v4/experiment.py": "739c220ce417a75dc197074ec5108647a0db365630d0708fc0dc43f1a6383141",
+      "code_v4/results1122_config.json": "a07cc46ff3197339ac73fa6613cc84bc6d3656e1e22a381dad18b4e29d990221",
+      "code_v2/uav_sfl.py": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d"
+    },
+    "source_bundle_sha256": "6544b3ef4bd1ccb514186346da093af98343b7676be3c811e14ff3ae618597c9"
+  },
+  "code_sha256": "1bec099f74eb7ad556e8edb26355089e8d498d9348d149a7d9043a6c4473222d"
+}
