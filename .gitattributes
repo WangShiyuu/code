@@ -1,0 +1,2 @@
+# Keep the V5 source hash identical across Windows and Linux checkouts.
+code_v5/**/*.py text eol=lf

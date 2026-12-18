@@ -1,0 +1,163 @@
+# 无人机分割联邦学习 V5
+
+先运行 `solve.py` 求解切点和资源，再用 `train.py` 读取指定的决策目录进行训练。同一份完整的求解记录可以多次使用。默认实验为 4 架无人机、100 轮、每 2 轮聚合一次，随机种子为 43。
+
+## 在 RTX 3080 主机上批量运行
+
+在之前运行 V2 至 V4 的 PowerShell 环境中执行。以下路径沿用上一批 seed 43 实验。命令会先检查数据、预训练权重、CLARABEL 和 CUDA，再逐组求解，全部求解结束后串行训练。训练自动使用该组本次求解返回的 `output_dir`。
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath 'D:\Wangshiyu\Work1SFL\code'
+    git switch main
+    if ($LASTEXITCODE -ne 0) { throw '切换 main 失败，已停止。' }
+    git pull --ff-only origin main
+    if ($LASTEXITCODE -ne 0) { throw 'Git 更新失败，已停止。' }
+    $py = if (Test-Path '..\.venv-gpu\Scripts\python.exe') { '..\.venv-gpu\Scripts\python.exe' } else { 'python' }
+    & $py -X utf8 -B .\code_v5\experiment.py --batch --seed 43 --device cuda:0 --all-fixed-cuts
+    if ($LASTEXITCODE -ne 0) { throw '批次未全部完成，请查看上方错误和批次清单。' }
+}
+```
+
+| 顺序 | 运行内容 | 组数 |
+| --- | --- | ---: |
+| 1 | Dynamic | 1 |
+| 2 | 固定切点、优化资源，P0、P2、P4、P6、P8 | 5 |
+| 3 | 动态切点、固定资源 | 1 |
+| 4 | 固定切点、固定资源，P0、P2、P4、P6、P8 | 5 |
+| 5 | 随机切点与资源 | 1 |
+
+上面的命令共 13 组，每组默认 100 轮。删去 `--all-fixed-cuts` 时，双固定策略只运行 P0，合计 9 组，和 V4 的 seed 43 对照范围一致。若要统一覆盖实验参数，可传 `--config` 指定 V5 JSON。
+
+每次启动都会创建新批次。进度和结果实时写入 `code_v5/output/batch_时间_seed43.json`，其中的 `solve_dir` 和 `train_dir` 是各组的实际路径。求解失败的组跳过训练，其他组继续。任一组失败时最终返回非零退出码。训练时只使用一张 GPU，求解使用 CPU。可在仓库根目录另开 PowerShell 查看最近一次批次。
+
+```powershell
+$batch = Get-ChildItem .\code_v5\output\batch_*.json | Sort-Object Name -Descending | Select-Object -First 1
+(Get-Content -LiteralPath $batch.FullName -Raw -Encoding UTF8 | ConvertFrom-Json).jobs |
+    Format-Table title, status, processed_samples, training_duration_s, training_wall_s -AutoSize
+```
+
+## 单独求解与训练
+
+把 `code_v5` 放到原工程的 `code` 下，与 `code_v2` 并列。在已运行过 V2 至 V4 的 Python 环境中，打开 `code_v5` 目录的 PowerShell。V5 不导入旧版 Python 模块，默认复用下列文件。
+
+```text
+Work1SFL/
+├── DataSet/CBCL StreetScenes/
+│   ├── Images.zip
+│   └── Annotations.zip
+└── code/
+    ├── code_v2/resnet18-f37072fd.pth
+    └── code_v5/
+```
+
+先确认当前解释器能看到 GPU 和 CLARABEL。在旧版环境中能通过此检查即可沿用。
+
+```powershell
+python -B -c "import sys, numpy, PIL, torch, cvxpy, clarabel; print(sys.executable); print(torch.__version__, torch.version.cuda); assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0)); assert 'CLARABEL' in cvxpy.installed_solvers()"
+```
+
+下方命令可直接在同一 PowerShell 会话中分两次执行。求解结束时的 JSON 包含唯一的 `output_dir`，无需手动挑选最新文件夹。省略 `--quiet` 可显示逐轮求解进度。两个入口的进度写入标准错误流，标准输出保留给结果 JSON。
+
+### 第一步　独立求解
+
+```powershell
+$plan = python -B solve.py --strategy dynamic --title Dynamic --quiet | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $plan.status -ne 'completed') { throw '求解未完成，请检查求解目录中的 run.json 和 summary.json' }
+$plan.output_dir
+```
+
+默认使用 CPU 并行评估 625 种切点组合。每个预测轮次使用已知的样本量，信道用已有历史窗口预测，实际执行前按当轮信道重新检查。较慢的主机可用 `--split-workers 2`，内存有限时可设为 1。求解不加载预训练权重，只记录权重文件摘要。
+
+### 第二步　读取决策，在 GPU 训练
+
+```powershell
+python -B train.py --solve-dir "$($plan.output_dir)" --device cuda:0
+```
+
+在新会话中，直接用实际的完整求解目录替代 `"$($plan.output_dir)"`。省略 `--device` 时默认自动选择 CUDA，无可用 CUDA 时使用 CPU。显式给出 `cuda:0` 时若不可用会报错，适合在 3080 主机上确认训练设备。训练目录的 `run.json` 记录设备及 CUDA 版本。
+
+**跨电脑运行**时，复制整个求解目录。若数据或权重换了位置，可以显式传入下方两个路径。示例盘符和目录名按主机实际情况替换。
+
+```powershell
+python -B train.py --solve-dir "D:\Work1SFL\code\code_v5\output\求解目录名" --device cuda:0 --data-root "D:\Work1SFL\DataSet\CBCL StreetScenes" --checkpoint "D:\Work1SFL\code\code_v2\resnet18-f37072fd.pth"
+```
+
+归档路径已失效时，程序会尝试当前工程中的默认位置。两个 ZIP 的 SHA-256 必须一致。若求解时有权重文件，训练时也会核对其摘要。修改数据、训练轮数、种子、轨迹或模型参数后请重新求解。只需切换实际训练设备时可以复用原求解。
+
+## 四类对照实验
+
+四条命令分别生成独立的求解目录。每个目录都用相同的 `train.py --solve-dir` 入口训练。指定固定切点时用 0、2、4、6、8 表示无人机保留的残差块数，P0 仍保留网络开头的卷积等运算。
+
+```powershell
+python -B solve.py --strategy fixed_split --split 4 --title FixedSplitP4
+python -B solve.py --strategy fixed_resources --title FixedResources
+python -B solve.py --strategy random_split_resources --title Random
+python -B solve.py --strategy fixed_split_resources --split 4 --title FixedAllP4
+```
+
+| 策略 | 切点 | 资源 |
+| --- | --- | --- |
+| `dynamic` | 按预测窗口总能耗选择 | 逐轮优化频率、上行功率和上下行带宽 |
+| `fixed_split` | 全程固定 | 逐轮优化 |
+| `fixed_resources` | 以参考资源预测各切点组合的能耗 | 固定参考频率和功率，带宽均分 |
+| `random_split_resources` | 周期边界随机提议 | 逐轮随机提议，采用首个通过核验的方案，最多尝试 2048 次 |
+| `fixed_split_resources` | 全程固定 | 固定参考资源 |
+
+固定资源方案可能连续选择同一切点。若它与固定切点、固定资源方案的切点和资源完全相同，成本也应一致。判断策略差异时请同时查看 `history.csv` 的切点序列。Dynamic 默认使用 `optimized_window`。显式指定 `--split-objective reference_score` 会改变候选排序规则，应单独标记实验。
+
+## 默认参数和公平比较
+
+日常修改 `config.py` 的 `default_config()` 即可。也可用 `--config` 提供只含待修改字段的 V5 JSON 文件，命令行选项优先。所有相对路径默认由项目位置推导，JSON 内给出的相对路径以 JSON 所在目录为基准。查看参数可运行 `python -B solve.py --help` 和 `python -B train.py --help`。
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `seed` | 43 | 数据划分、模型初始化、批次顺序。策略随机流独立 |
+| `training.epochs` | 100 | 正偶数，末轮聚合后不下发 |
+| `training.batch_size` | 32 | 尾批按实际样本数计权 |
+| `data.initial_samples_per_uav` | 500 | 每机首轮进入训练的样本量 |
+| `data.initial_buffer` | 20 | 首轮另外预存的已标注样本 |
+| `data.min_ready_per_epoch` | 15 | 每轮至少新增的可监督训练样本数 |
+| `data.samples_per_epoch` | 10 | 下一轮训练集固定增量，必须严格小于最少就绪量 |
+| `task.epoch_deadline_s` | 40 s | 单轮仿真时延上限，完成即进入下一轮 |
+| `uav.energy_cap_j` | 每机 10,000 J | 全部 100 轮共用 |
+| `uav.effective_gflops` | 150、200、300、400 | 各机有效吞吐量，单位 GFLOP/s |
+| `uav.compute_power_max_w` | 15、20、25、30 W | 机载计算功率上限 |
+| `uav.power_max_w` | 0.45、0.48、0.52、0.55 W | 上行发射功率上限 |
+| `server.effective_tflops` | 10.4 | 服务器总有效吞吐量，四机均分，单位 TFLOP/s |
+| 直线速度、转弯速度 | 2、1 m/s | 给定闭合蛇形轨迹 |
+| 上下行带宽 | 各 20 MHz | 分别在四机间分配 |
+
+第 k 轮每机使用同一划分序列的前 `500 + 10 × (k − 1)` 个样本。第 100 轮每机 1,490 个，四机共 5,960 个不同样本。100 轮共处理 398,000 次。各策略按自身时延推进飞行，位置和信道可以不同。比较时固定同一随机种子，核对 `data_fingerprint`、轮数和样本处理次数。
+
+**标注和缓存。** 样本就绪代表已完成采集、上传和服务器标注，相关资源预留。使用 CBCL 已有标注模拟服务器标签表，按样本编号取标签并计算损失，每个激活附带 64 位编号。第 k 轮保证就绪数量下界为 `520 + 15 × (k − 1)`，与训练集的差额是待用缓存。这里采用按轮供给假设，未实测标注吞吐量。调整设备或采集参数后需重新核对最短轮时能否支持设定的就绪量。
+
+**算力与功耗。** 求解沿用 V2 的 64×64 输入、9 类 ResNet-18 五切点算子计数。可用 `train.profile_splits` 对照检查。满频归一化为 1 GHz，模型自动由有效吞吐量计算每 FLOP 周期数，并由最大计算功率计算立方功率系数。RTX 3080 负责执行真实程序，不改变仿真中的硬件参数。
+
+## 结果归档与时间口径
+
+在 `output/` 下为每次求解和每次训练分别新建同级目录，名称含北京时间、标题、源码哈希前 12 位、运行阶段、策略标识和种子。`--output-root` 可以为两阶段分别指定父目录。训练只读取求解记录，不覆盖原数据。
+
+| 文件 | 内容 |
+| --- | --- |
+| `run.json`、`runtime.json` | 状态、运行环境、源码版本、训练对应的求解目录与决策哈希 |
+| `config.json`、`source_snapshot.zip` | 生效参数与六个 Python 源文件的快照 |
+| `data_manifest.json`、`split_profiles.json`、`initialization.json` | 场景划分、样本编号、切点负载和权重来源 |
+| `decisions.jsonl` | 每轮一条记录，含样本索引、切点、候选、资源、原约束审计、时延与能耗。训练后另有训练和验证指标 |
+| `history.csv`、`summary.json` | 逐轮指标和任务汇总，沿用旧版主要字段 |
+| `best_validation_model.pt`、`last_aggregated_model.pt` | 训练后保存的最佳验证模型及最后聚合模型，传 `--no-save-checkpoint` 可跳过 |
+
+- **论文主指标**为 `summary.json` 的 `training_duration_s`，等于逐轮 `duration_s` 之和。模型计入分割计算、激活上传、梯度下载、同步上传、服务器聚合及必要的模型下发。求解和训练两份汇总中的模型时延对应同一任务，只取一次。
+- **实测时间**中，`decision_wall_s` 包含切点搜索和资源求解，`solver_wall_s` 是其中各轮最终资源求解用时的累计。训练汇总继承原求解计时。训练、验证、测试和保存权重分别看 `training_wall_s`、`validation_wall_s`、`test_wall_s`、`checkpoint_wall_s`。
+- **能源**中，`uav_energy_j` 只扣本机计算、激活与编号上传、前缀上传。服务器计算、下行和聚合计入 `server_energy_j`。飞行、标注和待机另行预留。默认值是仿真额度。
+- **结果有效性**以 `completed`、`epochs_completed` 和逐轮审计为准。求解失败时查看 `failure`，进程返回非零状态。只有完整的求解目录可训练。若求解候选数值检查未通过，可保留原可行解，实际状态见 `solver_status`。默认相对可行性容差为 2×10⁻⁶。100 轮是经验设定，准确率和收敛性需以正式训练结果判断。
+
+## 代码阅读顺序
+
+1. `config.py` 定义默认值、物理系数和训练计划。
+2. `solve.py` 的 `solve_plan` 负责时间推进、策略选择与逐轮扣电。
+3. `optimization.py` 的 `evaluate_resources`、`audit_resources`、`solve_resources`、`select_splits` 对应成本、约束、连续资源优化与切点搜索。
+4. `baseline/strategies.py` 只实现四种对照策略，共用物理模型。
+5. `experiment.py` 负责数据清单、归档及重放校验。
+6. `train.py` 负责服务器取标签、分割反向传播、聚合和评估。
