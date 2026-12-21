@@ -1,0 +1,35 @@
+{
+  "mode": "solve",
+  "status": "completed",
+  "started_at": "2026-12-21T10:13:03.689595+08:00",
+  "output_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261221_101303_689304_FixedAllP2_3e1f0f916acf_solve_fixed_split_resources_p2_seed43",
+  "title": "FixedAllP2",
+  "code_version": {
+    "git_commit": "3b5528be8792ff3482b457e8d5a85855495dd5f7",
+    "git_dirty": false,
+    "source_sha256": "3e1f0f916acfe696746e229478d42a1db92385488599447e5cdee2d727fdf2f6",
+    "source_files_sha256": {
+      "baseline/strategies.py": "236ffeac4b4183d995f5af4a4e688b38bc98d32e33e2d70cc03498334bfaaba4",
+      "config.py": "15d723049874afcb1bd8dc3b890da249c4b04d2f1b276792f62d924992c1c32d",
+      "experiment.py": "3e21605d5a9f518417fe4358015c3fba6e1b7155176ff4fa1efc5a8247c7b079",
+      "optimization.py": "6fd5ed5e7f9656c62eadddd94e1d9b73f4a7c43ef554a3b98ef496acf97fd1bb",
+      "solve.py": "dd34b978b79c738b9fc50fa73555cd698a9e89f375e7b8c9713566fa91e7fe63",
+      "train.py": "516b1adaf813b806714c95c068528f447a29648b2f4abf74285803fa747b7104"
+    }
+  },
+  "source": null,
+  "epochs_completed": 100,
+  "epochs_planned": 100,
+  "failure": null,
+  "files_sha256": {
+    "config.json": "4a39814ae125f933242c2ff7293ecf1ef104920f5d6e3ed179c3a5c2ee6b65c2",
+    "data_manifest.json": "9ad5cab8301fe0b3847fdfbc9b81a395083dad85796db873e457c84ca9c9eb62",
+    "split_profiles.json": "dff92882c360dbc36e2f90b8380574c3754f6dbfaff17883555091fca6fc1ac8",
+    "initialization.json": "6a73224eabd5bef316dc16061f61aab9bb4819b44e221b609fb8cdc8dc74e4ec",
+    "decisions.jsonl": "34c5251254b8c26839bf123cd2f9cf591c3b305d0b94bb67b64dc6eb1f5d119a",
+    "summary.json": "5939ff56371e6dac6d480ba6a889c818ad1cb16ba8cb13f997cc77eceff8d3e3",
+    "history.csv": "1acabfa36e8158b6c5ee8ad2ee7179df8d5d92abdf76f97148b781369fbb191c"
+  },
+  "finished_at": "2026-12-21T10:13:07.076554+08:00",
+  "wall_s": 3.4345866999999544
+}

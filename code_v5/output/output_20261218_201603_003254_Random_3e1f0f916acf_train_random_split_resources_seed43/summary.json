@@ -1,0 +1,422 @@
+{
+  "mode": "training",
+  "completed": true,
+  "status": "completed",
+  "failure": null,
+  "dataset_kind": "cbcl",
+  "strategy": "random_split_resources",
+  "epochs_planned": 100,
+  "epochs_completed": 100,
+  "aggregations_completed": 50,
+  "last_aggregation_epoch": 100,
+  "budget": {
+    "epochs": 100,
+    "aggregations": 50,
+    "conditional_epochs": 100,
+    "mode": "empirical",
+    "effective_bound_verified": false
+  },
+  "reference_recovery": "rebuild",
+  "start_s": 0.0,
+  "finish_s": 2894.7208352804423,
+  "training_duration_s": 2894.7208352804423,
+  "max_epoch_duration_s": 39.964667222868776,
+  "variable_energy_j": 22312.05172064751,
+  "system_energy_j": 22312.05172064751,
+  "uav_energy_j": [
+    2668.4147019604343,
+    3108.360591606287,
+    2702.8751792120233,
+    2084.78466588659
+  ],
+  "server_energy_j": 11747.616581982174,
+  "remaining_j": [
+    7331.585298039566,
+    6891.639408393713,
+    7297.124820787976,
+    7915.21533411341
+  ],
+  "processed_samples": 398000,
+  "distinct_training_samples": 5960,
+  "best_validation_epoch": 98,
+  "best_validation": {
+    "loss": 0.38110040888232966,
+    "accuracy": 0.8796561604584527,
+    "macro_f1": 0.8525417274428292,
+    "confusion": [
+      [
+        16,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        418,
+        1,
+        2,
+        2,
+        5,
+        4,
+        17,
+        63
+      ],
+      [
+        0,
+        6,
+        567,
+        3,
+        3,
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        3,
+        171,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0,
+        297,
+        41,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        7,
+        1,
+        41,
+        299,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        8,
+        0,
+        0,
+        1,
+        1,
+        221,
+        0,
+        10
+      ],
+      [
+        0,
+        18,
+        2,
+        2,
+        2,
+        0,
+        0,
+        43,
+        4
+      ],
+      [
+        0,
+        47,
+        0,
+        0,
+        0,
+        0,
+        10,
+        2,
+        424
+      ]
+    ],
+    "samples": 2792
+  },
+  "data_fingerprint": "32730db4f9a94e9857c0bf52636c1910b64f516adfd5673c7f75d2391a4f49ee",
+  "hardware_profile_measured": false,
+  "code_sha256": "3e1f0f916acfe696746e229478d42a1db92385488599447e5cdee2d727fdf2f6",
+  "code_version": {
+    "git_commit": "3b5528be8792ff3482b457e8d5a85855495dd5f7",
+    "git_dirty": false,
+    "source_sha256": "3e1f0f916acfe696746e229478d42a1db92385488599447e5cdee2d727fdf2f6",
+    "source_files_sha256": {
+      "baseline/strategies.py": "236ffeac4b4183d995f5af4a4e688b38bc98d32e33e2d70cc03498334bfaaba4",
+      "config.py": "15d723049874afcb1bd8dc3b890da249c4b04d2f1b276792f62d924992c1c32d",
+      "experiment.py": "3e21605d5a9f518417fe4358015c3fba6e1b7155176ff4fa1efc5a8247c7b079",
+      "optimization.py": "6fd5ed5e7f9656c62eadddd94e1d9b73f4a7c43ef554a3b98ef496acf97fd1bb",
+      "solve.py": "dd34b978b79c738b9fc50fa73555cd698a9e89f375e7b8c9713566fa91e7fe63",
+      "train.py": "516b1adaf813b806714c95c068528f447a29648b2f4abf74285803fa747b7104"
+    }
+  },
+  "decision_wall_s": 0.257738902233541,
+  "solver_wall_s": 0.0,
+  "training_wall_s": 368.3413829021156,
+  "validation_wall_s": 79.49540679948404,
+  "comparison_note": "仅比较完成相同计划的运行。模型时延只累计一次，实际求解及训练耗时单列。",
+  "test_wall_s": 48.89413100015372,
+  "checkpoint_wall_s": 0.13450339995324612,
+  "last_aggregated_test": {
+    "loss": 0.39293732203459836,
+    "accuracy": 0.8754962107542403,
+    "macro_f1": 0.8360414052593967,
+    "confusion": [
+      [
+        13,
+        0,
+        2,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        415,
+        2,
+        0,
+        1,
+        5,
+        1,
+        13,
+        55
+      ],
+      [
+        0,
+        2,
+        551,
+        4,
+        5,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        2,
+        126,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        1,
+        299,
+        41,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        4,
+        45,
+        294,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        7,
+        0,
+        0,
+        1,
+        1,
+        238,
+        0,
+        10
+      ],
+      [
+        0,
+        25,
+        2,
+        2,
+        1,
+        0,
+        0,
+        45,
+        4
+      ],
+      [
+        0,
+        61,
+        0,
+        0,
+        3,
+        2,
+        9,
+        3,
+        445
+      ]
+    ],
+    "samples": 2771
+  },
+  "best_validation_model_test": {
+    "loss": 0.39279548969564776,
+    "accuracy": 0.8736918080115482,
+    "macro_f1": 0.8338609620556672,
+    "confusion": [
+      [
+        13,
+        0,
+        2,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        397,
+        2,
+        0,
+        1,
+        5,
+        3,
+        13,
+        71
+      ],
+      [
+        0,
+        2,
+        550,
+        4,
+        6,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        2,
+        126,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        1,
+        298,
+        42,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        4,
+        43,
+        296,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        5,
+        0,
+        0,
+        1,
+        1,
+        240,
+        0,
+        10
+      ],
+      [
+        0,
+        24,
+        2,
+        2,
+        0,
+        0,
+        0,
+        43,
+        8
+      ],
+      [
+        0,
+        51,
+        0,
+        0,
+        3,
+        1,
+        9,
+        1,
+        458
+      ]
+    ],
+    "samples": 2771
+  },
+  "initialization": {
+    "kind": "local_checkpoint",
+    "path": "D:\\Wangshiyu\\Work1SFL\\code\\code_v2\\resnet18-f37072fd.pth",
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "head_reinitialized": true,
+    "legacy_bn_counters_initialized": [
+      "bn1.num_batches_tracked",
+      "layer1.0.bn1.num_batches_tracked",
+      "layer1.0.bn2.num_batches_tracked",
+      "layer1.1.bn1.num_batches_tracked",
+      "layer1.1.bn2.num_batches_tracked",
+      "layer2.0.bn1.num_batches_tracked",
+      "layer2.0.bn2.num_batches_tracked",
+      "layer2.0.downsample.1.num_batches_tracked",
+      "layer2.1.bn1.num_batches_tracked",
+      "layer2.1.bn2.num_batches_tracked",
+      "layer3.0.bn1.num_batches_tracked",
+      "layer3.0.bn2.num_batches_tracked",
+      "layer3.0.downsample.1.num_batches_tracked",
+      "layer3.1.bn1.num_batches_tracked",
+      "layer3.1.bn2.num_batches_tracked",
+      "layer4.0.bn1.num_batches_tracked",
+      "layer4.0.bn2.num_batches_tracked",
+      "layer4.0.downsample.1.num_batches_tracked",
+      "layer4.1.bn1.num_batches_tracked",
+      "layer4.1.bn2.num_batches_tracked"
+    ]
+  },
+  "source": {
+    "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261218_183606_922860_Random_3e1f0f916acf_solve_random_split_resources_seed43",
+    "title": "Random",
+    "decisions_sha256": "75e893b30dc0f52b7b6872675c170b11430ba074db8fd8114bd672c3d7931b50",
+    "code_sha256": "3e1f0f916acfe696746e229478d42a1db92385488599447e5cdee2d727fdf2f6",
+    "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "wall_s": 500.21105490019545
+}
