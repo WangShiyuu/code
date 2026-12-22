@@ -1,0 +1,45 @@
+{
+  "mode": "train",
+  "status": "completed",
+  "started_at": "2026-12-22T15:50:23.657216+08:00",
+  "output_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261222_155023_656754_FixedSplitP2_3e1f0f916acf_train_fixed_split_p2_seed43",
+  "title": "FixedSplitP2",
+  "code_version": {
+    "git_commit": "7dd9d236356687676aa898fa941a4d1b8b022225",
+    "git_dirty": false,
+    "source_sha256": "3e1f0f916acfe696746e229478d42a1db92385488599447e5cdee2d727fdf2f6",
+    "source_files_sha256": {
+      "baseline/strategies.py": "236ffeac4b4183d995f5af4a4e688b38bc98d32e33e2d70cc03498334bfaaba4",
+      "config.py": "15d723049874afcb1bd8dc3b890da249c4b04d2f1b276792f62d924992c1c32d",
+      "experiment.py": "3e21605d5a9f518417fe4358015c3fba6e1b7155176ff4fa1efc5a8247c7b079",
+      "optimization.py": "6fd5ed5e7f9656c62eadddd94e1d9b73f4a7c43ef554a3b98ef496acf97fd1bb",
+      "solve.py": "dd34b978b79c738b9fc50fa73555cd698a9e89f375e7b8c9713566fa91e7fe63",
+      "train.py": "516b1adaf813b806714c95c068528f447a29648b2f4abf74285803fa747b7104"
+    }
+  },
+  "source": {
+    "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261222_153900_593809_FixedSplitP2_3e1f0f916acf_solve_fixed_split_p2_seed43",
+    "title": "FixedSplitP2",
+    "decisions_sha256": "9706d9ec138a8523cbfe81bb8886615a8e01370ded17588bd3e47408d470e0b9",
+    "code_sha256": "3e1f0f916acfe696746e229478d42a1db92385488599447e5cdee2d727fdf2f6",
+    "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "training_device_requested": "cuda:0",
+  "training_device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "cuda_version": "12.6",
+  "epochs_completed": 100,
+  "epochs_planned": 100,
+  "failure": null,
+  "files_sha256": {
+    "config.json": "8553ca48c6068371979b0daaee8e715aeca098e85c8be28a5d21ecf0c94ed76b",
+    "data_manifest.json": "9ad5cab8301fe0b3847fdfbc9b81a395083dad85796db873e457c84ca9c9eb62",
+    "split_profiles.json": "dff92882c360dbc36e2f90b8380574c3754f6dbfaff17883555091fca6fc1ac8",
+    "initialization.json": "0947d8daa0e61127c8287cba4f6803729121aaea0b30ac690cff60523965519a",
+    "decisions.jsonl": "c61dbde54f778f252d9a0166547ff73f275b7a9aece2a4b3f4210761c18b12b6",
+    "summary.json": "7d95951ad42c0b824f9bd2fee4a607db9467620449aa91a218b13621938efec4",
+    "history.csv": "640cd0da3470d7774be6151a0914ca399b29d7d7022224f4cbe542bcb3dc245f"
+  },
+  "finished_at": "2026-12-22T15:55:24.247457+08:00",
+  "wall_s": 300.6426657999982
+}

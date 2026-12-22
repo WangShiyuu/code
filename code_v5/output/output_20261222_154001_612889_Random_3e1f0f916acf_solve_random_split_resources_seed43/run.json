@@ -1,0 +1,36 @@
+{
+  "mode": "solve",
+  "status": "incomplete",
+  "started_at": "2026-12-22T15:40:01.613376+08:00",
+  "output_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261222_154001_612889_Random_3e1f0f916acf_solve_random_split_resources_seed43",
+  "title": "Random",
+  "code_version": {
+    "git_commit": "7dd9d236356687676aa898fa941a4d1b8b022225",
+    "git_dirty": false,
+    "source_sha256": "3e1f0f916acfe696746e229478d42a1db92385488599447e5cdee2d727fdf2f6",
+    "source_files_sha256": {
+      "baseline/strategies.py": "236ffeac4b4183d995f5af4a4e688b38bc98d32e33e2d70cc03498334bfaaba4",
+      "config.py": "15d723049874afcb1bd8dc3b890da249c4b04d2f1b276792f62d924992c1c32d",
+      "experiment.py": "3e21605d5a9f518417fe4358015c3fba6e1b7155176ff4fa1efc5a8247c7b079",
+      "optimization.py": "6fd5ed5e7f9656c62eadddd94e1d9b73f4a7c43ef554a3b98ef496acf97fd1bb",
+      "solve.py": "dd34b978b79c738b9fc50fa73555cd698a9e89f375e7b8c9713566fa91e7fe63",
+      "train.py": "516b1adaf813b806714c95c068528f447a29648b2f4abf74285803fa747b7104"
+    }
+  },
+  "source": null,
+  "epochs_completed": 9,
+  "epochs_planned": 100,
+  "failure": {
+    "epoch": 10,
+    "reason": "random_feasible_sample_not_found",
+    "decision_wall_s": 0.5175347000040347,
+    "selection": {
+      "ok": false,
+      "status": "random_feasible_sample_not_found",
+      "proposals": 2048
+    },
+    "attempts": []
+  },
+  "finished_at": "2026-12-22T15:40:05.313103+08:00",
+  "wall_s": 3.756529699996463
+}
