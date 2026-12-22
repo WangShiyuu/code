@@ -79,7 +79,7 @@ def default_config() -> dict:
             "effective_gflops": [150, 200, 300, 400],
             "compute_power_max_w": [15.0, 20.0, 25.0, 30.0],
             "power_max_w": [0.45, 0.48, 0.52, 0.55],
-            "energy_cap_j": [10000.0] * 4,
+            "energy_cap_j": [350.0, 240.0, 110.0, 115.0],
         },
         # 四条并行分支均分服务器有效吞吐量，单分支等效 3 GHz、100 W。
         "server": {"effective_tflops": 10.4, "frequency_hz": 3e9, "kappa": 100 / (3e9)**3,

@@ -16,7 +16,7 @@
     if ($LASTEXITCODE -ne 0) { throw 'Git 更新失败，已停止。' }
     $py = if (Test-Path '..\.venv-gpu\Scripts\python.exe') { '..\.venv-gpu\Scripts\python.exe' } else { 'python' }
     & $py -X utf8 -B .\code_v5\experiment.py --batch --seed 43 --device cuda:0 --all-fixed-cuts
-    if ($LASTEXITCODE -ne 0) { throw '批次未全部完成，请查看上方错误和批次清单。' }
+    if ($LASTEXITCODE -ne 0) { Write-Warning '批次未全部完成，请核对上方错误和批次清单。' }
 }
 ```
 
@@ -30,7 +30,9 @@
 
 上面的命令共 13 组，每组默认 100 轮。删去 `--all-fixed-cuts` 时，双固定策略只运行 P0，合计 9 组，和 V4 的 seed 43 对照范围一致。若要统一覆盖实验参数，可传 `--config` 指定 V5 JSON。
 
-每次启动都会创建新批次。进度和结果实时写入 `code_v5/output/batch_时间_seed43.json`，其中的 `solve_dir` 和 `train_dir` 是各组的实际路径。求解失败的组跳过训练，其他组继续。任一组失败时最终返回非零退出码。训练时只使用一张 GPU，求解使用 CPU。可在仓库根目录另开 PowerShell 查看最近一次批次。
+每次启动都会创建新批次。进度和结果实时写入 `code_v5/output/batch_时间_seed43.json`，其中的 `solve_dir` 和 `train_dir` 是各组的实际路径。求解失败的组跳过训练，其他组继续。任一组失败时最终返回非零退出码。训练时只使用一张 GPU，求解使用 CPU。
+
+**方案一的能量约束**适用于全部 13 组。四机各自的 100 轮训练预算为 350、240、110、115 J。固定资源策略全程以满频运行，即使始终使用最浅的 P0，单机计算能耗也会超过预算。批次会保留未完成组的求解记录，继续训练完整求解的组。批次状态为 `incomplete` 时，请结合清单和各组的 `summary.json` 核对失败原因，单独报告未完成组的轮数。可在仓库根目录另开 PowerShell 查看最近一次批次。
 
 ```powershell
 $batch = Get-ChildItem .\code_v5\output\batch_*.json | Sort-Object Name -Descending | Select-Object -First 1
@@ -121,7 +123,7 @@ python -B solve.py --strategy fixed_split_resources --split 4 --title FixedAllP4
 | `data.min_ready_per_epoch` | 15 | 每轮至少新增的可监督训练样本数 |
 | `data.samples_per_epoch` | 10 | 下一轮训练集固定增量，必须严格小于最少就绪量 |
 | `task.epoch_deadline_s` | 40 s | 单轮仿真时延上限，完成即进入下一轮 |
-| `uav.energy_cap_j` | 每机 10,000 J | 全部 100 轮共用 |
+| `uav.energy_cap_j` | 350、240、110、115 J | 依次为 UAV 1 至 4 的全程训练与上行能量上限 |
 | `uav.effective_gflops` | 150、200、300、400 | 各机有效吞吐量，单位 GFLOP/s |
 | `uav.compute_power_max_w` | 15、20、25、30 W | 机载计算功率上限 |
 | `uav.power_max_w` | 0.45、0.48、0.52、0.55 W | 上行发射功率上限 |
