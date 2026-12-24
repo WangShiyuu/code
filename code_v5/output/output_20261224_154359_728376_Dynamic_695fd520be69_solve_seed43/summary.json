@@ -1,0 +1,71 @@
+{
+  "mode": "cost_simulation",
+  "completed": true,
+  "status": "completed",
+  "failure": null,
+  "dataset_kind": "cbcl",
+  "strategy": "dynamic",
+  "epochs_planned": 100,
+  "epochs_completed": 100,
+  "aggregations_completed": 50,
+  "last_aggregation_epoch": 100,
+  "budget": {
+    "epochs": 100,
+    "aggregations": 50,
+    "conditional_epochs": 100,
+    "mode": "empirical",
+    "effective_bound_verified": false
+  },
+  "reference_recovery": "rebuild",
+  "start_s": 0.0,
+  "finish_s": 7000.000000411377,
+  "training_duration_s": 7000.000000411377,
+  "max_epoch_duration_s": 70.00000033883371,
+  "variable_energy_j": 7712.173949471745,
+  "system_energy_j": 7712.173949471745,
+  "uav_energy_j": [
+    95.96080297878949,
+    391.4509540360022,
+    585.3823829989664,
+    1031.5695347740875
+  ],
+  "server_energy_j": 5607.8102746838995,
+  "remaining_j": [
+    12904.039197021211,
+    14108.549045963999,
+    13414.617617001033,
+    12468.430465225912
+  ],
+  "processed_samples": 398000,
+  "distinct_training_samples": 5960,
+  "best_validation_epoch": null,
+  "best_validation": null,
+  "data_fingerprint": "32730db4f9a94e9857c0bf52636c1910b64f516adfd5673c7f75d2391a4f49ee",
+  "hardware_profile_measured": false,
+  "code_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+  "code_version": {
+    "git_commit": "a3509223d0f81a6b6d423aa6813f4e32eef5d98a",
+    "git_dirty": false,
+    "source_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+    "source_files_sha256": {
+      "baseline/strategies.py": "236ffeac4b4183d995f5af4a4e688b38bc98d32e33e2d70cc03498334bfaaba4",
+      "config.py": "d73c587b31b644c146657175f9129ba6ee962e50c648451bc1af1daa202989f4",
+      "experiment.py": "3e21605d5a9f518417fe4358015c3fba6e1b7155176ff4fa1efc5a8247c7b079",
+      "optimization.py": "6fd5ed5e7f9656c62eadddd94e1d9b73f4a7c43ef554a3b98ef496acf97fd1bb",
+      "solve.py": "dd34b978b79c738b9fc50fa73555cd698a9e89f375e7b8c9713566fa91e7fe63",
+      "train.py": "516b1adaf813b806714c95c068528f447a29648b2f4abf74285803fa747b7104"
+    }
+  },
+  "decision_wall_s": 582.4694200002123,
+  "solver_wall_s": 10.947818399989046,
+  "training_wall_s": 0.0,
+  "validation_wall_s": 0.0,
+  "comparison_note": "仅比较完成相同计划的运行。模型时延只累计一次，实际求解及训练耗时单列。",
+  "initialization": {
+    "checkpoint": "D:\\Wangshiyu\\Work1SFL\\code\\code_v2\\resnet18-f37072fd.pth",
+    "seed": 43,
+    "model_loaded": false,
+    "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "wall_s": 586.5739365000045
+}

@@ -1,0 +1,422 @@
+{
+  "mode": "training",
+  "completed": true,
+  "status": "completed",
+  "failure": null,
+  "dataset_kind": "cbcl",
+  "strategy": "fixed_split",
+  "epochs_planned": 100,
+  "epochs_completed": 100,
+  "aggregations_completed": 50,
+  "last_aggregation_epoch": 100,
+  "budget": {
+    "epochs": 100,
+    "aggregations": 50,
+    "conditional_epochs": 100,
+    "mode": "empirical",
+    "effective_bound_verified": false
+  },
+  "reference_recovery": "rebuild",
+  "start_s": 0.0,
+  "finish_s": 6999.999865182464,
+  "training_duration_s": 6999.999865182464,
+  "max_epoch_duration_s": 69.99999995416844,
+  "variable_energy_j": 18774.33167887081,
+  "system_energy_j": 18774.33167887081,
+  "uav_energy_j": [
+    4.618271647858549,
+    5.858667066268,
+    5.826277972357742,
+    6.966073124160257
+  ],
+  "server_energy_j": 18751.062389060167,
+  "remaining_j": [
+    12995.381728352142,
+    14494.141332933732,
+    13994.173722027643,
+    13493.03392687584
+  ],
+  "processed_samples": 398000,
+  "distinct_training_samples": 5960,
+  "best_validation_epoch": 98,
+  "best_validation": {
+    "loss": 0.3806416009763592,
+    "accuracy": 0.880730659025788,
+    "macro_f1": 0.8509052287637183,
+    "confusion": [
+      [
+        16,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        421,
+        1,
+        2,
+        2,
+        5,
+        4,
+        17,
+        60
+      ],
+      [
+        0,
+        6,
+        566,
+        3,
+        3,
+        3,
+        0,
+        1,
+        1
+      ],
+      [
+        3,
+        0,
+        3,
+        171,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        299,
+        40,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        7,
+        1,
+        42,
+        298,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        8,
+        0,
+        0,
+        1,
+        1,
+        222,
+        0,
+        9
+      ],
+      [
+        0,
+        18,
+        2,
+        2,
+        2,
+        0,
+        0,
+        43,
+        4
+      ],
+      [
+        0,
+        48,
+        0,
+        0,
+        0,
+        0,
+        10,
+        2,
+        423
+      ]
+    ],
+    "samples": 2792
+  },
+  "data_fingerprint": "32730db4f9a94e9857c0bf52636c1910b64f516adfd5673c7f75d2391a4f49ee",
+  "hardware_profile_measured": false,
+  "code_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+  "code_version": {
+    "git_commit": "a3509223d0f81a6b6d423aa6813f4e32eef5d98a",
+    "git_dirty": false,
+    "source_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+    "source_files_sha256": {
+      "baseline/strategies.py": "236ffeac4b4183d995f5af4a4e688b38bc98d32e33e2d70cc03498334bfaaba4",
+      "config.py": "d73c587b31b644c146657175f9129ba6ee962e50c648451bc1af1daa202989f4",
+      "experiment.py": "3e21605d5a9f518417fe4358015c3fba6e1b7155176ff4fa1efc5a8247c7b079",
+      "optimization.py": "6fd5ed5e7f9656c62eadddd94e1d9b73f4a7c43ef554a3b98ef496acf97fd1bb",
+      "solve.py": "dd34b978b79c738b9fc50fa73555cd698a9e89f375e7b8c9713566fa91e7fe63",
+      "train.py": "516b1adaf813b806714c95c068528f447a29648b2f4abf74285803fa747b7104"
+    }
+  },
+  "decision_wall_s": 7.772076099761762,
+  "solver_wall_s": 7.725784999667667,
+  "training_wall_s": 399.1793837995501,
+  "validation_wall_s": 85.65902890020516,
+  "comparison_note": "仅比较完成相同计划的运行。模型时延只累计一次，实际求解及训练耗时单列。",
+  "test_wall_s": 53.945739099988714,
+  "checkpoint_wall_s": 0.13431900000432506,
+  "last_aggregated_test": {
+    "loss": 0.39258030264526445,
+    "accuracy": 0.874413569108625,
+    "macro_f1": 0.8352861192430003,
+    "confusion": [
+      [
+        13,
+        0,
+        2,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        415,
+        2,
+        0,
+        1,
+        5,
+        1,
+        13,
+        55
+      ],
+      [
+        0,
+        2,
+        551,
+        4,
+        5,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        2,
+        126,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        1,
+        299,
+        41,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        4,
+        45,
+        294,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        8,
+        0,
+        0,
+        1,
+        1,
+        237,
+        0,
+        10
+      ],
+      [
+        0,
+        25,
+        2,
+        2,
+        1,
+        0,
+        0,
+        45,
+        4
+      ],
+      [
+        0,
+        62,
+        1,
+        0,
+        3,
+        2,
+        9,
+        3,
+        443
+      ]
+    ],
+    "samples": 2771
+  },
+  "best_validation_model_test": {
+    "loss": 0.3927017573800942,
+    "accuracy": 0.8740526885600867,
+    "macro_f1": 0.8345163944993776,
+    "confusion": [
+      [
+        13,
+        0,
+        2,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        398,
+        2,
+        0,
+        1,
+        5,
+        3,
+        12,
+        71
+      ],
+      [
+        0,
+        2,
+        550,
+        4,
+        6,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        2,
+        126,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        1,
+        298,
+        42,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        4,
+        43,
+        296,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        5,
+        0,
+        0,
+        1,
+        1,
+        240,
+        0,
+        10
+      ],
+      [
+        0,
+        24,
+        2,
+        2,
+        0,
+        0,
+        0,
+        43,
+        8
+      ],
+      [
+        0,
+        51,
+        0,
+        0,
+        3,
+        1,
+        9,
+        1,
+        458
+      ]
+    ],
+    "samples": 2771
+  },
+  "initialization": {
+    "kind": "local_checkpoint",
+    "path": "D:\\Wangshiyu\\Work1SFL\\code\\code_v2\\resnet18-f37072fd.pth",
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "head_reinitialized": true,
+    "legacy_bn_counters_initialized": [
+      "bn1.num_batches_tracked",
+      "layer1.0.bn1.num_batches_tracked",
+      "layer1.0.bn2.num_batches_tracked",
+      "layer1.1.bn1.num_batches_tracked",
+      "layer1.1.bn2.num_batches_tracked",
+      "layer2.0.bn1.num_batches_tracked",
+      "layer2.0.bn2.num_batches_tracked",
+      "layer2.0.downsample.1.num_batches_tracked",
+      "layer2.1.bn1.num_batches_tracked",
+      "layer2.1.bn2.num_batches_tracked",
+      "layer3.0.bn1.num_batches_tracked",
+      "layer3.0.bn2.num_batches_tracked",
+      "layer3.0.downsample.1.num_batches_tracked",
+      "layer3.1.bn1.num_batches_tracked",
+      "layer3.1.bn2.num_batches_tracked",
+      "layer4.0.bn1.num_batches_tracked",
+      "layer4.0.bn2.num_batches_tracked",
+      "layer4.0.downsample.1.num_batches_tracked",
+      "layer4.1.bn1.num_batches_tracked",
+      "layer4.1.bn2.num_batches_tracked"
+    ]
+  },
+  "source": {
+    "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261224_155346_663332_FixedSplitP0_695fd520be69_solve_fixed_split_p0_seed43",
+    "title": "FixedSplitP0",
+    "decisions_sha256": "53ce14e140e60673c72533e220ff7a96357027cb1e00124111b23f6ef61b48b1",
+    "code_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+    "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "wall_s": 542.4662863999838
+}
