@@ -2,6 +2,24 @@
 
 先运行 `solve.py` 求解切点和资源，再用 `train.py` 读取指定的决策目录进行训练。同一份完整的求解记录可以多次使用。默认实验为 4 架无人机、100 轮、每轮上限 33 秒、每 2 轮聚合一次，随机种子为 43。
 
+## 受限场景与宽松场景
+
+省略 `--config` 即使用原 33 秒受限场景。宽松场景通过 [configs/relaxed.json](configs/relaxed.json) 只覆盖时限和逐机训练预算。无人机计算与发射功率、有效算力、服务器、带宽、轨迹、样本和切点决策规则仍采用相同默认值。
+
+| 场景 | 单轮时限 | UAV1 至 UAV4 的训练预算（J） | 对比重点 |
+| --- | ---: | --- | --- |
+| 受限（默认） | 33 s | 1,300、1,450、1,400、1,350 | 任务完成轮数与约束影响 |
+| 宽松 | 70 s | 13,000、14,500、14,000、13,500 | 相同 100 轮任务的系统能耗与时延 |
+
+在仓库根目录、已激活的训练环境中，选择下方任一条命令运行宽松场景。第一条只求解 Dynamic，第二条从头批量求解并训练 13 组。
+
+```powershell
+python -X utf8 -B .\code_v5\solve.py --config .\code_v5\configs\relaxed.json --strategy dynamic --title RelaxedDynamic
+python -X utf8 -B .\code_v5\experiment.py --batch --config .\code_v5\configs\relaxed.json --seed 43 --device cuda:0 --all-fixed-cuts
+```
+
+两种场景的 Python 源码哈希相同，可在各次输出的 `config.json` 中查看 `task.epoch_deadline_s` 区分。宽松场景的 7,000 秒是 100 轮模型时延的上限，不能据此推断一块电池可以支撑同等时长的飞行。
+
 ## 在 RTX 3080 主机上批量运行
 
 在之前运行 V2 至 V4 的 PowerShell 环境中执行。以下路径沿用上一批 seed 43 实验。命令会先检查数据、预训练权重、CLARABEL 和 CUDA，再逐组求解，全部求解结束后串行训练。训练自动使用该组本次求解返回的 `output_dir`。
