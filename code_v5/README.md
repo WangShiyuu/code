@@ -1,6 +1,6 @@
 # 无人机分割联邦学习 V5
 
-先运行 `solve.py` 求解切点和资源，再用 `train.py` 读取指定的决策目录进行训练。同一份完整的求解记录可以多次使用。默认实验为 4 架无人机、100 轮、每 2 轮聚合一次，随机种子为 43。
+先运行 `solve.py` 求解切点和资源，再用 `train.py` 读取指定的决策目录进行训练。同一份完整的求解记录可以多次使用。默认实验为 4 架无人机、100 轮、每轮上限 33 秒、每 2 轮聚合一次，随机种子为 43。
 
 ## 在 RTX 3080 主机上批量运行
 
@@ -9,6 +9,7 @@
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
+    $PSNativeCommandUseErrorActionPreference = $false
     Set-Location -LiteralPath 'D:\Wangshiyu\Work1SFL\code'
     git switch main
     if ($LASTEXITCODE -ne 0) { throw '切换 main 失败，已停止。' }
@@ -32,7 +33,9 @@
 
 每次启动都会创建新批次。进度和结果实时写入 `code_v5/output/batch_时间_seed43.json`，其中的 `solve_dir` 和 `train_dir` 是各组的实际路径。求解失败的组跳过训练，其他组继续。任一组失败时最终返回非零退出码。训练时只使用一张 GPU，求解使用 CPU。
 
-**方案一的能量约束**适用于全部 13 组。四机各自的 100 轮训练预算为 350、240、110、115 J。固定资源策略全程以满频运行，即使始终使用最浅的 P0，单机计算能耗也会超过预算。批次会保留未完成组的求解记录，继续训练完整求解的组。批次状态为 `incomplete` 时，请结合清单和各组的 `summary.json` 核对失败原因，单独报告未完成组的轮数。可在仓库根目录另开 PowerShell 查看最近一次批次。
+**默认时延和能量约束**适用于全部 13 组。每轮上限 33 秒，100 轮的模型时延上限为 3,300 秒（55 分钟），不含求解器和 GPU 的实际运行时间。无人机 1 至 4 的训练预算分别为 1,300、1,450、1,400、1,350 J，仅扣除机载动态计算和上行发射能耗。飞行、标注和设备静态功耗另行预留。
+
+**未完成组的处理**。即使把每轮 33 秒全部用于本地计算，4 号机全程固定 P6 或 P8 所需的计算能量也超过预算。批次会保留未完成组的求解记录，跳过该组训练，继续处理其他组。批次状态为 `incomplete` 时，请结合清单和各组的 `summary.json` 核对原因，单独报告未完成组的轮数。退出码 2 也可能表示环境检查失败，如果没有生成本次清单，请查看启动时的报错。可在仓库根目录另开 PowerShell 查看最近一次批次。
 
 ```powershell
 $batch = Get-ChildItem .\code_v5\output\batch_*.json | Sort-Object Name -Descending | Select-Object -First 1
@@ -122,10 +125,10 @@ python -B solve.py --strategy fixed_split_resources --split 4 --title FixedAllP4
 | `data.initial_buffer` | 20 | 首轮另外预存的已标注样本 |
 | `data.min_ready_per_epoch` | 15 | 每轮至少新增的可监督训练样本数 |
 | `data.samples_per_epoch` | 10 | 下一轮训练集固定增量，必须严格小于最少就绪量 |
-| `task.epoch_deadline_s` | 40 s | 单轮仿真时延上限，完成即进入下一轮 |
-| `uav.energy_cap_j` | 350、240、110、115 J | 依次为 UAV 1 至 4 的全程训练与上行能量上限 |
-| `uav.effective_gflops` | 150、200、300、400 | 各机有效吞吐量，单位 GFLOP/s |
-| `uav.compute_power_max_w` | 15、20、25、30 W | 机载计算功率上限 |
+| `task.epoch_deadline_s` | 33 s | 单轮仿真时延上限，完成即进入下一轮 |
+| `uav.energy_cap_j` | 1,300、1,450、1,400、1,350 J | 依次为 UAV 1 至 4 的全程训练与上行能量上限 |
+| `uav.effective_gflops` | 96、65、52、24 | 依次为 UAV 1 至 4 的有效吞吐量，单位 GFLOP/s |
+| `uav.compute_power_max_w` | 5、10、8、3 W | 机载计算功率上限，实际功率按分配的频率计算 |
 | `uav.power_max_w` | 0.45、0.48、0.52、0.55 W | 上行发射功率上限 |
 | `server.effective_tflops` | 10.4 | 服务器总有效吞吐量，四机均分，单位 TFLOP/s |
 | 直线速度、转弯速度 | 2、1 m/s | 给定闭合蛇形轨迹 |

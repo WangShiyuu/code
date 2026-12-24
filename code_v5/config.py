@@ -62,7 +62,7 @@ def default_config() -> dict:
         # 经验轮数为默认值。仅当有效界已验证时才允许理论预算自动决定轮数。
         "budget": {"mode": "empirical", "A_bar": 3.85, "C_bar": 0.0115,
                    "epsilon": 0.05, "effective_bound_verified": False},
-        "task": {"epoch_deadline_s": 40.0, "fixed_energy_j": 0.0},
+        "task": {"epoch_deadline_s": 33.0, "fixed_energy_j": 0.0},
         "trajectory": {
             "kind": "serpentine_equal", "region_size_m": 1000.0, "center_xy_m": [0.0, 0.0],
             "scan_rows": 6, "edge_margin_m": 10.0, "cross_margin_m": 40.0,
@@ -76,10 +76,10 @@ def default_config() -> dict:
         "radio": {"total_up_hz": 20e6, "total_down_hz": 20e6},
         # 仅需配置有效吞吐量和最大功率。归一化满频 1 GHz，周期系数由二者推导。
         "uav": {
-            "effective_gflops": [150, 200, 300, 400],
-            "compute_power_max_w": [15.0, 20.0, 25.0, 30.0],
+            "effective_gflops": [96, 65, 52, 24],
+            "compute_power_max_w": [5.0, 10.0, 8.0, 3.0],
             "power_max_w": [0.45, 0.48, 0.52, 0.55],
-            "energy_cap_j": [350.0, 240.0, 110.0, 115.0],
+            "energy_cap_j": [1300.0, 1450.0, 1400.0, 1350.0],
         },
         # 四条并行分支均分服务器有效吞吐量，单分支等效 3 GHz、100 W。
         "server": {"effective_tflops": 10.4, "frequency_hz": 3e9, "kappa": 100 / (3e9)**3,
