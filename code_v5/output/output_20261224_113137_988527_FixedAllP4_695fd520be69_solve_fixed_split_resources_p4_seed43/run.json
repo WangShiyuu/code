@@ -1,0 +1,110 @@
+{
+  "mode": "solve",
+  "status": "incomplete",
+  "started_at": "2026-12-24T11:31:37.988984+08:00",
+  "output_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261224_113137_988527_FixedAllP4_695fd520be69_solve_fixed_split_resources_p4_seed43",
+  "title": "FixedAllP4",
+  "code_version": {
+    "git_commit": "32f565ede3f2348dc5e610a280caecf9a27fbf3d",
+    "git_dirty": false,
+    "source_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+    "source_files_sha256": {
+      "baseline/strategies.py": "236ffeac4b4183d995f5af4a4e688b38bc98d32e33e2d70cc03498334bfaaba4",
+      "config.py": "d73c587b31b644c146657175f9129ba6ee962e50c648451bc1af1daa202989f4",
+      "experiment.py": "3e21605d5a9f518417fe4358015c3fba6e1b7155176ff4fa1efc5a8247c7b079",
+      "optimization.py": "6fd5ed5e7f9656c62eadddd94e1d9b73f4a7c43ef554a3b98ef496acf97fd1bb",
+      "solve.py": "dd34b978b79c738b9fc50fa73555cd698a9e89f375e7b8c9713566fa91e7fe63",
+      "train.py": "516b1adaf813b806714c95c068528f447a29648b2f4abf74285803fa747b7104"
+    }
+  },
+  "source": null,
+  "epochs_completed": 29,
+  "epochs_planned": 100,
+  "failure": {
+    "epoch": 30,
+    "reason": "fixed_split_resources_infeasible",
+    "decision_wall_s": 0.0004062000080011785,
+    "selection": {
+      "ok": false,
+      "status": "fixed_split_resources_infeasible"
+    },
+    "attempts": [
+      {
+        "split": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "next_split": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "solve": {
+          "ok": false,
+          "status": "fixed_split_resources_infeasible",
+          "resources": {
+            "frequency_hz": [
+              999999999.9999988,
+              999999999.9999988,
+              999999999.9999988,
+              999999999.9999988
+            ],
+            "power_w": [
+              0.45,
+              0.48,
+              0.52,
+              0.55
+            ],
+            "up_hz": [
+              5000000.0,
+              5000000.0,
+              5000000.0,
+              5000000.0
+            ],
+            "down_hz": [
+              5000000.0,
+              5000000.0,
+              5000000.0,
+              5000000.0
+            ]
+          },
+          "metrics": null,
+          "audit": {
+            "ok": false,
+            "normalized_violation": 2.1516113876772645,
+            "residuals": {
+              "deadline_s": -11.93686318041307,
+              "battery_j": [
+                -792.0999850847654,
+                -17.97450898588429,
+                40.47803248672142,
+                -172.26088387497418
+              ],
+              "frequency_hz": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "power_w": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "up_hz": 0.0,
+              "down_hz": 0.0
+            }
+          },
+          "trace": [],
+          "wall_s": 0.0
+        }
+      }
+    ]
+  },
+  "finished_at": "2026-12-24T11:31:41.309687+08:00",
+  "wall_s": 3.3786641000187956
+}

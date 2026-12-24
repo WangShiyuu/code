@@ -1,0 +1,111 @@
+{
+  "status": "incomplete",
+  "seed": 43,
+  "device": "cuda:0",
+  "epochs": 100,
+  "jobs": [
+    {
+      "title": "Dynamic",
+      "strategy": "dynamic",
+      "split": null,
+      "status": "completed",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261224_111934_748035_Dynamic_695fd520be69_solve_seed43",
+      "training_duration_s": 3300.0000011909838,
+      "system_energy_j": 13196.780579484146,
+      "processed_samples": 398000,
+      "train_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261224_113156_950144_Dynamic_695fd520be69_train_seed43",
+      "training_wall_s": 240.52746079978533,
+      "best_validation_epoch": 96
+    },
+    {
+      "title": "FixedSplitP0",
+      "strategy": "fixed_split",
+      "split": 0,
+      "status": "completed",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261224_113033_206402_FixedSplitP0_695fd520be69_solve_fixed_split_p0_seed43",
+      "training_duration_s": 3299.9999911548557,
+      "system_energy_j": 18979.3617108308,
+      "processed_samples": 398000,
+      "train_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261224_113731_514988_FixedSplitP0_695fd520be69_train_fixed_split_p0_seed43",
+      "training_wall_s": 241.8219726998359,
+      "best_validation_epoch": 96
+    },
+    {
+      "title": "FixedSplitP2",
+      "strategy": "fixed_split",
+      "split": 2,
+      "status": "solve_failed",
+      "error": "solve 未完成，退出码 2，结果 {'output_dir': 'D:\\\\Wangshiyu\\\\Work1SFL\\\\code\\\\code_v5\\\\output\\\\output_20261224_113042_677975_FixedSplitP2_695fd520be69_solve_fixed_split_p2_seed43', 'status': 'incomplete', 'strategy': 'fixed_split', 'epochs_completed': 86, 'training_duration_s': 2838.0000004745934, 'decision_wall_s': 5.970059099898208, 'system_energy_j': 15413.608209455455, 'processed_samples': 318200, 'failure': {'epoch': 87, 'reason': 'feasible_initialization_not_found'}}"
+    },
+    {
+      "title": "FixedSplitP4",
+      "strategy": "fixed_split",
+      "split": 4,
+      "status": "solve_failed",
+      "error": "solve 未完成，退出码 2，结果 {'output_dir': 'D:\\\\Wangshiyu\\\\Work1SFL\\\\code\\\\code_v5\\\\output\\\\output_20261224_113052_614358_FixedSplitP4_695fd520be69_solve_fixed_split_p4_seed43', 'status': 'incomplete', 'strategy': 'fixed_split', 'epochs_completed': 64, 'training_duration_s': 2112.0000004901244, 'decision_wall_s': 4.3306900998577476, 'system_energy_j': 7099.213305710419, 'processed_samples': 208640, 'failure': {'epoch': 65, 'reason': 'feasible_initialization_not_found'}}"
+    },
+    {
+      "title": "FixedSplitP6",
+      "strategy": "fixed_split",
+      "split": 6,
+      "status": "solve_failed",
+      "error": "solve 未完成，退出码 2，结果 {'output_dir': 'D:\\\\Wangshiyu\\\\Work1SFL\\\\code\\\\code_v5\\\\output\\\\output_20261224_113100_942200_FixedSplitP6_695fd520be69_solve_fixed_split_p6_seed43', 'status': 'incomplete', 'strategy': 'fixed_split', 'epochs_completed': 43, 'training_duration_s': 1419.0000028425093, 'decision_wall_s': 3.1517954998416826, 'system_energy_j': 3699.852700646981, 'processed_samples': 122120, 'failure': {'epoch': 44, 'reason': 'feasible_initialization_not_found'}}"
+    },
+    {
+      "title": "FixedSplitP8",
+      "strategy": "fixed_split",
+      "split": 8,
+      "status": "solve_failed",
+      "error": "solve 未完成，退出码 2，结果 {'output_dir': 'D:\\\\Wangshiyu\\\\Work1SFL\\\\code\\\\code_v5\\\\output\\\\output_20261224_113108_047106_FixedSplitP8_695fd520be69_solve_fixed_split_p8_seed43', 'status': 'incomplete', 'strategy': 'fixed_split', 'epochs_completed': 7, 'training_duration_s': 231.0000000049316, 'decision_wall_s': 1.3596211000112817, 'system_energy_j': 509.6685922167589, 'processed_samples': 14840, 'failure': {'epoch': 8, 'reason': 'feasible_initialization_not_found'}}"
+    },
+    {
+      "title": "FixedResources",
+      "strategy": "fixed_resources",
+      "split": null,
+      "status": "solve_failed",
+      "error": "solve 未完成，退出码 2，结果 {'output_dir': 'D:\\\\Wangshiyu\\\\Work1SFL\\\\code\\\\code_v5\\\\output\\\\output_20261224_113113_280285_FixedResources_695fd520be69_solve_fixed_resources_seed43', 'status': 'incomplete', 'strategy': 'fixed_resources', 'epochs_completed': 59, 'training_duration_s': 1001.2745300981669, 'decision_wall_s': 13.306260999990627, 'system_energy_j': 10359.553376637848, 'processed_samples': 186440, 'failure': {'epoch': 60, 'reason': 'fixed_resources_window_infeasible'}}"
+    },
+    {
+      "title": "FixedAllP0",
+      "strategy": "fixed_split_resources",
+      "split": 0,
+      "status": "solve_failed",
+      "error": "solve 未完成，退出码 2，结果 {'output_dir': 'D:\\\\Wangshiyu\\\\Work1SFL\\\\code\\\\code_v5\\\\output\\\\output_20261224_113130_541429_FixedAllP0_695fd520be69_solve_fixed_split_resources_p0_seed43', 'status': 'incomplete', 'strategy': 'fixed_split_resources', 'epochs_completed': 95, 'training_duration_s': 1921.8760409883757, 'decision_wall_s': 0.037012299872003496, 'system_energy_j': 20783.579144557625, 'processed_samples': 368600, 'failure': {'epoch': 96, 'reason': 'fixed_split_resources_infeasible'}}"
+    },
+    {
+      "title": "FixedAllP2",
+      "strategy": "fixed_split_resources",
+      "split": 2,
+      "status": "solve_failed",
+      "error": "solve 未完成，退出码 2，结果 {'output_dir': 'D:\\\\Wangshiyu\\\\Work1SFL\\\\code\\\\code_v5\\\\output\\\\output_20261224_113134_310054_FixedAllP2_695fd520be69_solve_fixed_split_resources_p2_seed43', 'status': 'incomplete', 'strategy': 'fixed_split_resources', 'epochs_completed': 42, 'training_duration_s': 840.035642488125, 'decision_wall_s': 0.01887979987077415, 'system_energy_j': 8906.561243814056, 'processed_samples': 118440, 'failure': {'epoch': 43, 'reason': 'fixed_split_resources_infeasible'}}"
+    },
+    {
+      "title": "FixedAllP4",
+      "strategy": "fixed_split_resources",
+      "split": 4,
+      "status": "solve_failed",
+      "error": "solve 未完成，退出码 2，结果 {'output_dir': 'D:\\\\Wangshiyu\\\\Work1SFL\\\\code\\\\code_v5\\\\output\\\\output_20261224_113137_988527_FixedAllP4_695fd520be69_solve_fixed_split_resources_p4_seed43', 'status': 'incomplete', 'strategy': 'fixed_split_resources', 'epochs_completed': 29, 'training_duration_s': 528.3325873013769, 'decision_wall_s': 0.013550500036217272, 'system_energy_j': 6122.132954227485, 'processed_samples': 74240, 'failure': {'epoch': 30, 'reason': 'fixed_split_resources_infeasible'}}"
+    },
+    {
+      "title": "FixedAllP6",
+      "strategy": "fixed_split_resources",
+      "split": 6,
+      "status": "solve_failed",
+      "error": "solve 未完成，退出码 2，结果 {'output_dir': 'D:\\\\Wangshiyu\\\\Work1SFL\\\\code\\\\code_v5\\\\output\\\\output_20261224_113141_634760_FixedAllP6_695fd520be69_solve_fixed_split_resources_p6_seed43', 'status': 'incomplete', 'strategy': 'fixed_split_resources', 'epochs_completed': 22, 'training_duration_s': 466.03619091580873, 'decision_wall_s': 0.010538699920289218, 'system_energy_j': 5132.082378392854, 'processed_samples': 53240, 'failure': {'epoch': 23, 'reason': 'fixed_split_resources_infeasible'}}"
+    },
+    {
+      "title": "FixedAllP8",
+      "strategy": "fixed_split_resources",
+      "split": 8,
+      "status": "solve_failed",
+      "error": "solve 未完成，退出码 2，结果 {'output_dir': 'D:\\\\Wangshiyu\\\\Work1SFL\\\\code\\\\code_v5\\\\output\\\\output_20261224_113145_371657_FixedAllP8_695fd520be69_solve_fixed_split_resources_p8_seed43', 'status': 'incomplete', 'strategy': 'fixed_split_resources', 'epochs_completed': 1, 'training_duration_s': 19.43639473516435, 'decision_wall_s': 0.00045140000293031335, 'system_energy_j': 215.33844268846903, 'processed_samples': 2000, 'failure': {'epoch': 2, 'reason': 'fixed_split_resources_infeasible'}}"
+    },
+    {
+      "title": "Random",
+      "strategy": "random_split_resources",
+      "split": null,
+      "status": "solve_failed",
+      "error": "solve 未完成，退出码 2，结果 {'output_dir': 'D:\\\\Wangshiyu\\\\Work1SFL\\\\code\\\\code_v5\\\\output\\\\output_20261224_113149_020268_Random_695fd520be69_solve_random_split_resources_seed43', 'status': 'incomplete', 'strategy': 'random_split_resources', 'epochs_completed': 51, 'training_duration_s': 1402.4606753006453, 'decision_wall_s': 0.710534299898427, 'system_energy_j': 9867.435979356607, 'processed_samples': 153000, 'failure': {'epoch': 52, 'reason': 'random_feasible_sample_not_found'}}"
+    }
+  ]
+}

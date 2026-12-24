@@ -1,0 +1,2 @@
+﻿epoch,start_s,end_s,count_per_uav,duration_s,energy_j,server_j,uav_j,split,next_split,solver_status,val_accuracy,ready_lower_bound,buffer_lower_bound,decision_wall_s,solver_wall_s,training_wall_s,validation_wall_s
+1,0.0,19.43639473516435,500,19.43639473516435,215.33844268846903,3.622788991911556,"[22.79887668944608, 67.04740275808614, 67.15560901239523, 54.71376523663003]","[8, 8, 8, 8]",null,fixed_split_resources,,520,20,0.00045140000293031335,0.0,0.0,0.0

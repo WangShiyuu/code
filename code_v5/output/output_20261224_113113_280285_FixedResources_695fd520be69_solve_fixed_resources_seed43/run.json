@@ -1,0 +1,46 @@
+{
+  "mode": "solve",
+  "status": "incomplete",
+  "started_at": "2026-12-24T11:31:13.280783+08:00",
+  "output_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261224_113113_280285_FixedResources_695fd520be69_solve_fixed_resources_seed43",
+  "title": "FixedResources",
+  "code_version": {
+    "git_commit": "32f565ede3f2348dc5e610a280caecf9a27fbf3d",
+    "git_dirty": false,
+    "source_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+    "source_files_sha256": {
+      "baseline/strategies.py": "236ffeac4b4183d995f5af4a4e688b38bc98d32e33e2d70cc03498334bfaaba4",
+      "config.py": "d73c587b31b644c146657175f9129ba6ee962e50c648451bc1af1daa202989f4",
+      "experiment.py": "3e21605d5a9f518417fe4358015c3fba6e1b7155176ff4fa1efc5a8247c7b079",
+      "optimization.py": "6fd5ed5e7f9656c62eadddd94e1d9b73f4a7c43ef554a3b98ef496acf97fd1bb",
+      "solve.py": "dd34b978b79c738b9fc50fa73555cd698a9e89f375e7b8c9713566fa91e7fe63",
+      "train.py": "516b1adaf813b806714c95c068528f447a29648b2f4abf74285803fa747b7104"
+    }
+  },
+  "source": null,
+  "epochs_completed": 59,
+  "epochs_planned": 100,
+  "failure": {
+    "epoch": 60,
+    "reason": "fixed_resources_window_infeasible",
+    "decision_wall_s": 0.25773360003950074,
+    "selection": {
+      "combinations_evaluated": 625,
+      "feasible_combinations": 0,
+      "window_gain": [
+        5.62531833564764e-11,
+        2.4767121802084965e-11,
+        4.9593622412821785e-09,
+        1.2057732547155779e-09
+      ],
+      "candidates": [],
+      "forecast_energy_j": [],
+      "current_candidates_checked": 0,
+      "ok": false,
+      "status": "fixed_resources_window_infeasible"
+    },
+    "attempts": []
+  },
+  "finished_at": "2026-12-24T11:31:30.228208+08:00",
+  "wall_s": 17.003625299956184
+}

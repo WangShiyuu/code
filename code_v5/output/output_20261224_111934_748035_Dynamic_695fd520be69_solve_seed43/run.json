@@ -1,0 +1,35 @@
+{
+  "mode": "solve",
+  "status": "completed",
+  "started_at": "2026-12-24T11:19:34.748299+08:00",
+  "output_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261224_111934_748035_Dynamic_695fd520be69_solve_seed43",
+  "title": "Dynamic",
+  "code_version": {
+    "git_commit": "32f565ede3f2348dc5e610a280caecf9a27fbf3d",
+    "git_dirty": false,
+    "source_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+    "source_files_sha256": {
+      "baseline/strategies.py": "236ffeac4b4183d995f5af4a4e688b38bc98d32e33e2d70cc03498334bfaaba4",
+      "config.py": "d73c587b31b644c146657175f9129ba6ee962e50c648451bc1af1daa202989f4",
+      "experiment.py": "3e21605d5a9f518417fe4358015c3fba6e1b7155176ff4fa1efc5a8247c7b079",
+      "optimization.py": "6fd5ed5e7f9656c62eadddd94e1d9b73f4a7c43ef554a3b98ef496acf97fd1bb",
+      "solve.py": "dd34b978b79c738b9fc50fa73555cd698a9e89f375e7b8c9713566fa91e7fe63",
+      "train.py": "516b1adaf813b806714c95c068528f447a29648b2f4abf74285803fa747b7104"
+    }
+  },
+  "source": null,
+  "epochs_completed": 100,
+  "epochs_planned": 100,
+  "failure": null,
+  "files_sha256": {
+    "config.json": "3315a164cc2f5ec34fd82f834c4af47402054a5daef0ff7ea94d58d29a9da343",
+    "data_manifest.json": "9ad5cab8301fe0b3847fdfbc9b81a395083dad85796db873e457c84ca9c9eb62",
+    "split_profiles.json": "7d8232df55b5d474b1f7f69a7fa301dd57b602205007a91db10766abe23705bb",
+    "initialization.json": "6a73224eabd5bef316dc16061f61aab9bb4819b44e221b609fb8cdc8dc74e4ec",
+    "decisions.jsonl": "6c02523ced514aa0adea165860e5fe89aa0cc829ab81d2047cf1d937fadc8f0a",
+    "summary.json": "5d74d5d6ec7a5b8db8617ac2c8c97fa4624f1676d362bc576d74f8622cf8f885",
+    "history.csv": "008f94b157bf782567613cec7afaf35a3e360fc1fe32ef6d8dd3dd7ca2508653"
+  },
+  "finished_at": "2026-12-24T11:30:32.824003+08:00",
+  "wall_s": 658.1308090999955
+}

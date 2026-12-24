@@ -1,0 +1,91 @@
+{
+  "mode": "cost_simulation",
+  "completed": false,
+  "status": "incomplete",
+  "failure": {
+    "epoch": 60,
+    "reason": "fixed_resources_window_infeasible",
+    "decision_wall_s": 0.25773360003950074,
+    "selection": {
+      "combinations_evaluated": 625,
+      "feasible_combinations": 0,
+      "window_gain": [
+        5.62531833564764e-11,
+        2.4767121802084965e-11,
+        4.9593622412821785e-09,
+        1.2057732547155779e-09
+      ],
+      "candidates": [],
+      "forecast_energy_j": [],
+      "current_candidates_checked": 0,
+      "ok": false,
+      "status": "fixed_resources_window_infeasible"
+    },
+    "attempts": []
+  },
+  "dataset_kind": "cbcl",
+  "strategy": "fixed_resources",
+  "epochs_planned": 100,
+  "epochs_completed": 59,
+  "aggregations_completed": 29,
+  "last_aggregation_epoch": 58,
+  "budget": {
+    "epochs": 100,
+    "aggregations": 50,
+    "conditional_epochs": 100,
+    "mode": "empirical",
+    "effective_bound_verified": false
+  },
+  "reference_recovery": "rebuild",
+  "start_s": 0.0,
+  "finish_s": 1001.2745300981669,
+  "training_duration_s": 1001.2745300981669,
+  "max_epoch_duration_s": 25.760918673560802,
+  "variable_energy_j": 10359.553376637848,
+  "system_energy_j": 10359.553376637848,
+  "uav_energy_j": [
+    1265.638713853518,
+    482.5098889644548,
+    501.41526444006104,
+    447.0345562338107
+  ],
+  "server_energy_j": 7662.954953146004,
+  "remaining_j": [
+    34.361286146481916,
+    967.4901110355452,
+    898.584735559939,
+    902.9654437661893
+  ],
+  "processed_samples": 186440,
+  "distinct_training_samples": 4320,
+  "best_validation_epoch": null,
+  "best_validation": null,
+  "data_fingerprint": "32730db4f9a94e9857c0bf52636c1910b64f516adfd5673c7f75d2391a4f49ee",
+  "hardware_profile_measured": false,
+  "code_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+  "code_version": {
+    "git_commit": "32f565ede3f2348dc5e610a280caecf9a27fbf3d",
+    "git_dirty": false,
+    "source_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+    "source_files_sha256": {
+      "baseline/strategies.py": "236ffeac4b4183d995f5af4a4e688b38bc98d32e33e2d70cc03498334bfaaba4",
+      "config.py": "d73c587b31b644c146657175f9129ba6ee962e50c648451bc1af1daa202989f4",
+      "experiment.py": "3e21605d5a9f518417fe4358015c3fba6e1b7155176ff4fa1efc5a8247c7b079",
+      "optimization.py": "6fd5ed5e7f9656c62eadddd94e1d9b73f4a7c43ef554a3b98ef496acf97fd1bb",
+      "solve.py": "dd34b978b79c738b9fc50fa73555cd698a9e89f375e7b8c9713566fa91e7fe63",
+      "train.py": "516b1adaf813b806714c95c068528f447a29648b2f4abf74285803fa747b7104"
+    }
+  },
+  "decision_wall_s": 13.306260999990627,
+  "solver_wall_s": 0.0,
+  "training_wall_s": 0.0,
+  "validation_wall_s": 0.0,
+  "comparison_note": "仅比较完成相同计划的运行。模型时延只累计一次，实际求解及训练耗时单列。",
+  "initialization": {
+    "checkpoint": "D:\\Wangshiyu\\Work1SFL\\code\\code_v2\\resnet18-f37072fd.pth",
+    "seed": 43,
+    "model_loaded": false,
+    "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "wall_s": 17.0016811999958
+}

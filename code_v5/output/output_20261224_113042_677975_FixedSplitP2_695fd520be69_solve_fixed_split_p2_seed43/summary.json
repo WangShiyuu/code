@@ -1,0 +1,430 @@
+{
+  "mode": "cost_simulation",
+  "completed": false,
+  "status": "incomplete",
+  "failure": {
+    "epoch": 87,
+    "reason": "feasible_initialization_not_found",
+    "decision_wall_s": 0.1464568999945186,
+    "selection": {
+      "ok": false,
+      "status": "feasible_initialization_not_found"
+    },
+    "attempts": [
+      {
+        "split": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "next_split": null,
+        "solve": {
+          "ok": false,
+          "status": "feasible_initialization_not_found",
+          "resources": null,
+          "metrics": null,
+          "trace": [],
+          "initialization": [
+            {
+              "method": "previous",
+              "audit": {
+                "ok": false,
+                "normalized_violation": 46.32658593193099,
+                "residuals": {
+                  "deadline_s": 1.099502952903329,
+                  "battery_j": [
+                    -959.3851926558867,
+                    -766.4926634213564,
+                    -558.0599435782792,
+                    46.32658593193099
+                  ],
+                  "frequency_hz": [
+                    -97784616.81013823,
+                    -219854939.05474162,
+                    -250859830.17293024,
+                    -36920242.439321876
+                  ],
+                  "power_w": [
+                    -2.517192010387248e-11,
+                    -2.3492541245673237e-11,
+                    -1.0285794438402718e-10,
+                    -8.062739365044536e-11
+                  ],
+                  "up_hz": -2.7995556592941284e-05,
+                  "down_hz": -3.21902334690094e-05
+                }
+              }
+            },
+            {
+              "method": "reference",
+              "audit": {
+                "ok": false,
+                "normalized_violation": 50.69394264575248,
+                "residuals": {
+                  "deadline_s": 1.6287484678311444,
+                  "battery_j": [
+                    -956.1889750724407,
+                    -744.5254678389671,
+                    -535.2362617333939,
+                    50.69394264575248
+                  ],
+                  "frequency_hz": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "power_w": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "up_hz": 0.0,
+                  "down_hz": 0.0
+                }
+              }
+            },
+            {
+              "method": "maximum_equal_bandwidth",
+              "audit": {
+                "ok": false,
+                "normalized_violation": 50.69394264575248,
+                "residuals": {
+                  "deadline_s": 1.6287484678311444,
+                  "battery_j": [
+                    -956.1889750724407,
+                    -744.5254678389671,
+                    -535.2362617333939,
+                    50.69394264575248
+                  ],
+                  "frequency_hz": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "power_w": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "up_hz": 0.0,
+                  "down_hz": 0.0
+                }
+              }
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 1.0,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.01714379998156801,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 12.380274859178007,
+                "residuals": {
+                  "deadline_s": 9.352744515924655,
+                  "battery_j": [
+                    -952.6683531998472,
+                    -741.6128643081408,
+                    -529.3522848898732,
+                    12.380274859178007
+                  ],
+                  "frequency_hz": [
+                    -4.328968405723572,
+                    -2.485414505004883,
+                    -3.3600845336914062,
+                    -535666872.0958941
+                  ],
+                  "power_w": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "up_hz": -0.002408541738986969,
+                  "down_hz": -0.0040393248200416565
+                }
+              },
+              "epigraph_s": [
+                42.352607188047784
+              ],
+              "phase_slack": 0.28341233905154917
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 0.3,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.017570100026205182,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 12.090782766499656,
+                "residuals": {
+                  "deadline_s": 9.1339306855634,
+                  "battery_j": [
+                    -959.6382391464799,
+                    -748.6922700845284,
+                    -536.6725101377901,
+                    12.090782766499656
+                  ],
+                  "frequency_hz": [
+                    -30.76208186149597,
+                    -17.384562492370605,
+                    -25.70980966091156,
+                    -505179907.8630003
+                  ],
+                  "power_w": [
+                    -0.315,
+                    -0.33599999999999997,
+                    -0.364,
+                    -0.385
+                  ],
+                  "up_hz": -0.02106427028775215,
+                  "down_hz": -0.03131826967000961
+                }
+              },
+              "epigraph_s": [
+                42.133920082537955
+              ],
+              "phase_slack": 0.27678545718046416
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 0.1,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.016859799972735345,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 13.066302139665929,
+                "residuals": {
+                  "deadline_s": 9.870946055685586,
+                  "battery_j": [
+                    -961.5972970440218,
+                    -750.6862919180174,
+                    -538.6866632361184,
+                    13.066302139665929
+                  ],
+                  "frequency_hz": [
+                    -58.14457559585571,
+                    -32.08086025714874,
+                    -54.547767996788025,
+                    -471278345.3736099
+                  ],
+                  "power_w": [
+                    -0.405,
+                    -0.432,
+                    -0.468,
+                    -0.49500000000000005
+                  ],
+                  "up_hz": -0.047322049736976624,
+                  "down_hz": -0.07348482683300972
+                }
+              },
+              "epigraph_s": [
+                42.87086695779202
+              ],
+              "phase_slack": 0.2991171813681019
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 0.03,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.015988600032869726,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 16.40632976133653,
+                "residuals": {
+                  "deadline_s": 12.394333268470255,
+                  "battery_j": [
+                    -962.3201638296885,
+                    -751.4246318233805,
+                    -539.4140059397564,
+                    16.40632976133653
+                  ],
+                  "frequency_hz": [
+                    -10.003616333007812,
+                    -5.191208839416504,
+                    -11.87520170211792,
+                    -400549491.1533611
+                  ],
+                  "power_w": [
+                    -0.4365,
+                    -0.46559999999999996,
+                    -0.5044000000000001,
+                    -0.5335000000000001
+                  ],
+                  "up_hz": -0.007953234016895294,
+                  "down_hz": -0.01639217883348465
+                }
+              },
+              "epigraph_s": [
+                45.39405708931828
+              ],
+              "phase_slack": 0.37557748764376864
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 0.01,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.01689739996800199,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 26.538271673777096,
+                "residuals": {
+                  "deadline_s": 20.04848359480288,
+                  "battery_j": [
+                    -962.5410771289498,
+                    -751.651011627692,
+                    -539.6305811620529,
+                    26.538271673777096
+                  ],
+                  "frequency_hz": [
+                    -2.9885655641555786,
+                    -1.3243913650512695,
+                    -5.4235100746154785,
+                    -234367852.8082366
+                  ],
+                  "power_w": [
+                    -0.4455,
+                    -0.47519999999999996,
+                    -0.5148,
+                    -0.5445000000000001
+                  ],
+                  "up_hz": -0.002162843942642212,
+                  "down_hz": -0.006520044058561325
+                }
+              },
+              "epigraph_s": [
+                53.0481742907745
+              ],
+              "phase_slack": 0.6075204330838927
+            },
+            {
+              "method": "fixed_power_phase_one",
+              "power_fraction": 0.001,
+              "ok": false,
+              "status": "optimal",
+              "warnings": [],
+              "dcp": true,
+              "wall_s": 0.017215700005181134,
+              "audit": {
+                "ok": false,
+                "normalized_violation": 45.1238693274455,
+                "residuals": {
+                  "deadline_s": 144.6711453898404,
+                  "battery_j": [
+                    -962.6419672577825,
+                    -751.754346414669,
+                    -539.7253634600215,
+                    45.1238693274455
+                  ],
+                  "frequency_hz": [
+                    -1.9324573278427124,
+                    -0.13449645042419434,
+                    -16.97234833240509,
+                    -5.042354106903076
+                  ],
+                  "power_w": [
+                    -0.44955,
+                    -0.47952,
+                    -0.51948,
+                    -0.54945
+                  ],
+                  "up_hz": -0.0006559714674949646,
+                  "down_hz": -0.0023492537438869476
+                }
+              },
+              "epigraph_s": [
+                177.67075467099858
+              ],
+              "phase_slack": 4.383962262777803
+            }
+          ],
+          "wall_s": 0.14628290000837296
+        }
+      }
+    ]
+  },
+  "dataset_kind": "cbcl",
+  "strategy": "fixed_split",
+  "epochs_planned": 100,
+  "epochs_completed": 86,
+  "aggregations_completed": 43,
+  "last_aggregation_epoch": 86,
+  "budget": {
+    "epochs": 100,
+    "aggregations": 50,
+    "conditional_epochs": 100,
+    "mode": "empirical",
+    "effective_bound_verified": false
+  },
+  "reference_recovery": "rebuild",
+  "start_s": 0.0,
+  "finish_s": 2838.0000004745934,
+  "training_duration_s": 2838.0000004745934,
+  "max_epoch_duration_s": 33.000000117363776,
+  "variable_energy_j": 15413.608209455455,
+  "system_energy_j": 15413.608209455455,
+  "uav_energy_j": [
+    318.5134757488898,
+    642.7137192067847,
+    804.7563972674648,
+    1350.0000001561286
+  ],
+  "server_energy_j": 12297.624617076186,
+  "remaining_j": [
+    981.4865242511103,
+    807.2862807932153,
+    595.2436027325352,
+    -1.5612863535352517e-07
+  ],
+  "processed_samples": 318200,
+  "distinct_training_samples": 5400,
+  "best_validation_epoch": null,
+  "best_validation": null,
+  "data_fingerprint": "32730db4f9a94e9857c0bf52636c1910b64f516adfd5673c7f75d2391a4f49ee",
+  "hardware_profile_measured": false,
+  "code_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+  "code_version": {
+    "git_commit": "32f565ede3f2348dc5e610a280caecf9a27fbf3d",
+    "git_dirty": false,
+    "source_sha256": "695fd520be69c440e7df0b991341ed8168df407b21fe10463b3b5f553f0f92c4",
+    "source_files_sha256": {
+      "baseline/strategies.py": "236ffeac4b4183d995f5af4a4e688b38bc98d32e33e2d70cc03498334bfaaba4",
+      "config.py": "d73c587b31b644c146657175f9129ba6ee962e50c648451bc1af1daa202989f4",
+      "experiment.py": "3e21605d5a9f518417fe4358015c3fba6e1b7155176ff4fa1efc5a8247c7b079",
+      "optimization.py": "6fd5ed5e7f9656c62eadddd94e1d9b73f4a7c43ef554a3b98ef496acf97fd1bb",
+      "solve.py": "dd34b978b79c738b9fc50fa73555cd698a9e89f375e7b8c9713566fa91e7fe63",
+      "train.py": "516b1adaf813b806714c95c068528f447a29648b2f4abf74285803fa747b7104"
+    }
+  },
+  "decision_wall_s": 5.970059099898208,
+  "solver_wall_s": 5.935169599775691,
+  "training_wall_s": 0.0,
+  "validation_wall_s": 0.0,
+  "comparison_note": "仅比较完成相同计划的运行。模型时延只累计一次，实际求解及训练耗时单列。",
+  "initialization": {
+    "checkpoint": "D:\\Wangshiyu\\Work1SFL\\code\\code_v2\\resnet18-f37072fd.pth",
+    "seed": 43,
+    "model_loaded": false,
+    "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "wall_s": 9.605101699999068
+}
