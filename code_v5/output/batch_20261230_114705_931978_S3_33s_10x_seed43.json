@@ -1,0 +1,285 @@
+{
+  "status": "incomplete",
+  "seed": 43,
+  "device": "cuda:0",
+  "epochs": 100,
+  "jobs": [
+    {
+      "title": "S3_33s_10x_Dynamic",
+      "strategy": "dynamic",
+      "split": null,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "completed",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_114705_995020_S3_33s_10x_Dynamic_695fd520be69_solve_seed43",
+      "epochs_completed": 100,
+      "training_duration_s": 3300.0000006280743,
+      "system_energy_j": 13196.780595356833,
+      "processed_samples": 398000,
+      "train_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115920_676786_S3_33s_10x_Dynamic_695fd520be69_train_seed43",
+      "training_wall_s": 229.19296350004151,
+      "best_validation_epoch": 98
+    },
+    {
+      "title": "S3_33s_10x_FixedSplitP0",
+      "strategy": "fixed_split",
+      "split": 0,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "completed",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115800_647438_S3_33s_10x_FixedSplitP0_695fd520be69_solve_fixed_split_p0_seed43",
+      "epochs_completed": 100,
+      "training_duration_s": 3299.9999912557855,
+      "system_energy_j": 18979.361709701963,
+      "processed_samples": 398000,
+      "train_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_120436_958750_S3_33s_10x_FixedSplitP0_695fd520be69_train_fixed_split_p0_seed43",
+      "training_wall_s": 228.666746100178,
+      "best_validation_epoch": 98
+    },
+    {
+      "title": "S3_33s_10x_FixedSplitP2",
+      "strategy": "fixed_split",
+      "split": 2,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "solve_incomplete",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115808_614789_S3_33s_10x_FixedSplitP2_695fd520be69_solve_fixed_split_p2_seed43",
+      "epochs_completed": 94,
+      "training_duration_s": 3102.000001228061,
+      "system_energy_j": 18154.403455882148,
+      "processed_samples": 362840,
+      "reason": "feasible_initialization_not_found"
+    },
+    {
+      "title": "S3_33s_10x_FixedSplitP4",
+      "strategy": "fixed_split",
+      "split": 4,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "solve_incomplete",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115817_429460_S3_33s_10x_FixedSplitP4_695fd520be69_solve_fixed_split_p4_seed43",
+      "epochs_completed": 91,
+      "training_duration_s": 3003.0000030179126,
+      "system_energy_j": 14174.919697074918,
+      "processed_samples": 345800,
+      "reason": "feasible_initialization_not_found"
+    },
+    {
+      "title": "S3_33s_10x_FixedSplitP6",
+      "strategy": "fixed_split",
+      "split": 6,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "solve_incomplete",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115825_830928_S3_33s_10x_FixedSplitP6_695fd520be69_solve_fixed_split_p6_seed43",
+      "epochs_completed": 49,
+      "training_duration_s": 1617.000000602551,
+      "system_energy_j": 4637.9438331003685,
+      "processed_samples": 145040,
+      "reason": "feasible_initialization_not_found"
+    },
+    {
+      "title": "S3_33s_10x_FixedSplitP8",
+      "strategy": "fixed_split",
+      "split": 8,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "solve_incomplete",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115831_661641_S3_33s_10x_FixedSplitP8_695fd520be69_solve_fixed_split_p8_seed43",
+      "epochs_completed": 7,
+      "training_duration_s": 231.00000000234283,
+      "system_energy_j": 509.66859300197456,
+      "processed_samples": 14840,
+      "reason": "feasible_initialization_not_found"
+    },
+    {
+      "title": "S3_33s_10x_FixedResources",
+      "strategy": "fixed_resources",
+      "split": null,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "solve_incomplete",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115835_437731_S3_33s_10x_FixedResources_695fd520be69_solve_fixed_resources_seed43",
+      "epochs_completed": 93,
+      "training_duration_s": 1896.178087746438,
+      "system_energy_j": 19753.376501525887,
+      "processed_samples": 357120,
+      "reason": "fixed_resources_current_infeasible"
+    },
+    {
+      "title": "S3_33s_10x_FixedAllP0",
+      "strategy": "fixed_split_resources",
+      "split": 0,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "solve_incomplete",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115856_724363_S3_33s_10x_FixedAllP0_695fd520be69_solve_fixed_split_resources_p0_seed43",
+      "epochs_completed": 95,
+      "training_duration_s": 1921.8760409883757,
+      "system_energy_j": 20783.579144557625,
+      "processed_samples": 368600,
+      "reason": "fixed_split_resources_infeasible"
+    },
+    {
+      "title": "S3_33s_10x_FixedAllP2",
+      "strategy": "fixed_split_resources",
+      "split": 2,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "solve_incomplete",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115900_074308_S3_33s_10x_FixedAllP2_695fd520be69_solve_fixed_split_resources_p2_seed43",
+      "epochs_completed": 60,
+      "training_duration_s": 1318.5092954754348,
+      "system_energy_j": 14339.436561431037,
+      "processed_samples": 190800,
+      "reason": "fixed_split_resources_infeasible"
+    },
+    {
+      "title": "S3_33s_10x_FixedAllP4",
+      "strategy": "fixed_split_resources",
+      "split": 4,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "solve_incomplete",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115903_273600_S3_33s_10x_FixedAllP4_695fd520be69_solve_fixed_split_resources_p4_seed43",
+      "epochs_completed": 61,
+      "training_duration_s": 1367.3427295061576,
+      "system_energy_j": 16080.056796820787,
+      "processed_samples": 195200,
+      "reason": "fixed_split_resources_infeasible"
+    },
+    {
+      "title": "S3_33s_10x_FixedAllP6",
+      "strategy": "fixed_split_resources",
+      "split": 6,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "solve_incomplete",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115906_620882_S3_33s_10x_FixedAllP6_695fd520be69_solve_fixed_split_resources_p6_seed43",
+      "epochs_completed": 45,
+      "training_duration_s": 1105.8124733147163,
+      "system_energy_j": 12419.335128777971,
+      "processed_samples": 129600,
+      "reason": "fixed_split_resources_infeasible"
+    },
+    {
+      "title": "S3_33s_10x_FixedAllP8",
+      "strategy": "fixed_split_resources",
+      "split": 8,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "solve_incomplete",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115909_883472_S3_33s_10x_FixedAllP8_695fd520be69_solve_fixed_split_resources_p8_seed43",
+      "epochs_completed": 1,
+      "training_duration_s": 19.43639473516435,
+      "system_energy_j": 215.33844268846903,
+      "processed_samples": 2000,
+      "reason": "fixed_split_resources_infeasible"
+    },
+    {
+      "title": "S3_33s_10x_Random",
+      "strategy": "random_split_resources",
+      "split": null,
+      "scenario": "S3",
+      "config": "s3_33s_10x.json",
+      "deadline_s": 33.0,
+      "energy_cap_j": [
+        13000.0,
+        14500.0,
+        14000.0,
+        13500.0
+      ],
+      "status": "solve_incomplete",
+      "solve_dir": "D:\\Wangshiyu\\Work1SFL\\code\\code_v5\\output\\output_20261230_115913_040647_S3_33s_10x_Random_695fd520be69_solve_random_split_resources_seed43",
+      "epochs_completed": 63,
+      "training_duration_s": 1754.8857888156424,
+      "system_energy_j": 12709.347168872497,
+      "processed_samples": 204120,
+      "reason": "random_feasible_sample_not_found"
+    }
+  ]
+}
