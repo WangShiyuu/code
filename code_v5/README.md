@@ -20,6 +20,27 @@ python -X utf8 -B .\code_v5\experiment.py --batch --config .\code_v5\configs\rel
 
 两种场景的 Python 源码哈希相同，可在各次输出的 `config.json` 中查看 `task.epoch_deadline_s` 区分。宽松场景的 7,000 秒是 100 轮模型时延的上限，不能据此推断一块电池可以支撑同等时长的飞行。
 
+## 一次运行 S3 至 S6
+
+S1 沿用默认参数，S2 沿用 `configs/relaxed.json`。新增批次只运行下表 4 个场景。S3 与 S1 仅单轮时限不同，S4 至 S6 与 S1 仅 UAV2 的训练预算不同。
+
+| 场景 | 单轮时限 | UAV1 至 UAV4 的训练预算（J） | 求解任务 |
+| --- | ---: | --- | --- |
+| [S3](configs/s3.json) | 70 s | 1,300、1,450、1,400、1,350 | Dynamic 和 12 个基线 |
+| [S4](configs/s4.json) | 33 s | 1,300、1,350、1,400、1,350 | Dynamic |
+| [S5](configs/s5.json) | 33 s | 1,300、1,400、1,400、1,350 | Dynamic |
+| [S6](configs/s6.json) | 33 s | 1,300、1,500、1,400、1,350 | Dynamic |
+
+在仓库根目录使用 GPU 训练环境执行。添加 `--plan` 可仅预览任务和预算。
+
+```powershell
+python -X utf8 -B .\code_v5\scripts\run_s3_s6.py
+```
+
+脚本先检查 CUDA、CLARABEL、数据和权重，按表格顺序求解全部 16 项，再按相同顺序在 `cuda:0` 上逐项训练。只有本批完成 100 轮求解的任务会进入训练。脚本使用求解返回的具体目录，每次启动都生成独立的 `code_v5/output/batch_时间_S3_S6_seed43.json`，记录每项的状态、求解路径和训练路径。
+
+求解未完成的策略保留已求解轮次和原因，标为 `solve_incomplete`。若其余训练都成功，清单状态为 `incomplete`，脚本正常退出。若发生运行异常，脚本记录错误并继续执行其他任务，最后返回非零退出码。无任何训练完成时也返回非零退出码。
+
 ## 在 RTX 3080 主机上批量运行
 
 在之前运行 V2 至 V4 的 PowerShell 环境中执行。以下路径沿用上一批 seed 43 实验。命令会先检查数据、预训练权重、CLARABEL 和 CUDA，再逐组求解，全部求解结束后串行训练。训练自动使用该组本次求解返回的 `output_dir`。
